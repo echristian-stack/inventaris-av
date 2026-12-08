@@ -291,48 +291,155 @@ textarea.inp{resize:vertical;min-height:70px}
   .seg button{font-size:12px;padding:10px 4px}
   .filters .sel{min-width:0;flex-basis:calc(50% - 5px)}
 }
+
+/* ================= R2 · KACA (gaya Apple, transparan + blur) ================= */
+:root{
+  --vio:#C2441F;
+  --glass:rgba(255,255,255,.5);--glass-2:rgba(255,255,255,.66);--glass-3:rgba(255,255,255,.84);
+  --gline:rgba(255,255,255,.72);--blur:blur(22px) saturate(175%);
+  --shadow:inset 0 1px 0 rgba(255,255,255,.85),0 18px 44px -24px rgba(30,60,130,.38);
+  --chip:rgba(255,255,255,.55);--line:rgba(150,170,205,.32);
+}
+body{background-color:#E7EEF9;background-image:
+  radial-gradient(900px 560px at 92% -6%,#B9D3FF 0,transparent 62%),
+  radial-gradient(700px 520px at -8% 38%,#BDEEE6 0,transparent 60%),
+  radial-gradient(760px 520px at 30% 108%,#FFD5C6 0,transparent 62%),
+  radial-gradient(520px 420px at 70% 60%,#E3E9FF 0,transparent 70%)}
+.card,.search,.rail,.bnav,.seg,.helpb{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gline);box-shadow:var(--shadow)}
+.it,.grp,.empty-box,.chip,.sel,.inp{background:var(--glass-2);border:1px solid var(--gline)}
+.sel,.inp{border-color:var(--line)}
+.sel:focus,.inp:focus{border-color:var(--p);background:var(--glass-3)}
+.it{box-shadow:0 10px 26px -22px rgba(30,60,130,.5)}
+button.it:hover{background:var(--glass-3)}
+.rpanel .it{background:rgba(255,255,255,.55)}
+.md{background:var(--glass-3);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--gline)}
+.md-h{background:transparent;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.ov{background:rgba(18,26,50,.28)}
+.dgrid div,.chk,.grp .rw,.pic{background:rgba(255,255,255,.6)}
+.toast{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:rgba(24,34,59,.86)}
+.btn.ghost{background:rgba(255,255,255,.6);border:1px solid var(--gline)}
+.btn.soft{background:rgba(61,123,247,.12)}
+.stat{transition:transform .15s}.stat:hover,.case:hover{transform:translateY(-2px)}
+.btn{transition:transform .12s,filter .12s}.btn:hover{filter:brightness(1.05)}.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--p) 55%,transparent);outline-offset:2px}
+/* rail berlabel */
+.rail{width:96px;padding:18px 0 16px;gap:4px}
+.app{grid-template-columns:96px minmax(0,1fr) 340px}
+.nav{width:80px;height:auto;min-height:60px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;color:var(--mute)}
+.nav .ico{width:30px;height:30px;display:grid;place-items:center}
+.nav .ico img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(30,60,130,.18))}
+.nav .ico svg{width:22px;height:22px}
+.nav .lb{font-size:10.5px;font-weight:700;line-height:1.15;text-align:center;letter-spacing:.01em}
+.nav:hover{background:rgba(255,255,255,.55)}
+.nav.on{background:rgba(255,255,255,.88);color:var(--p);box-shadow:inset 0 1px 0 #fff,0 8px 18px -12px rgba(30,60,130,.55)}
+.nav.on .lb{font-weight:800}
+.nav-add .lb{color:var(--acc);font-weight:800}
+.nav-help{margin-top:auto}
+.live{margin-top:6px}
+.logo{margin-bottom:12px}
+/* atas */
+.hello small{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hello .me{font-size:13px;font-weight:800;color:var(--p);border-bottom:1.5px dashed color-mix(in srgb,var(--p) 45%,transparent);padding:0 1px}
+.hello h1{font-size:28px}
+.helpb{width:42px;height:42px;border-radius:50%;font-size:18px;font-weight:800;color:var(--p);flex:none;display:grid;place-items:center}
+.sec-h.first h2.dup{display:none}
+.sec-h.first{margin-bottom:6px}
+.lead{font-size:13.5px;line-height:1.55;color:var(--mute);font-weight:600;margin:0 0 16px;max-width:680px}
+.stat span small{display:block;font-size:11px;font-weight:600;opacity:.75;margin-top:1px}
+.infob{font-size:11.5px;font-weight:800;color:var(--p);padding:5px 10px;border-radius:99px;background:rgba(61,123,247,.1)}
+/* hero kaca */
+.hero{height:340px;background-color:#EAF2FF}
+.hero:before{display:none}
+.hero .in{margin:22px;padding:24px 26px;max-width:440px;border-radius:24px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,0 20px 40px -26px rgba(30,60,130,.5)}
+.hero h3{font-size:29px;margin:12px 0 8px}
+.hero .prog{margin:14px 0 16px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero .vbtn{position:absolute;right:14px;bottom:14px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);font-size:13px;font-weight:800;color:var(--ink)}
+/* jalur truk */
+.trk2{margin-top:2px}
+.trk2 .rail2{margin:16px 2px 0}
+.trl{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:var(--mute);margin-top:7px}
+.trl span:nth-child(2){transform:translateX(0)}
+/* bantuan */
+.guide{display:flex;flex-direction:column;gap:12px}
+.gstep{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(255,255,255,.6);border:1px solid var(--gline)}
+.gstep img{width:46px;height:46px;object-fit:contain;flex:none}
+.gstep b{display:block;font-size:14px;margin-bottom:3px}
+.gstep p{font-size:13px;line-height:1.5;color:#46536F;font-weight:500}
+.gdots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.gdots i{width:8px;height:8px;border-radius:9px;background:var(--line)}.gdots i.on{width:22px;background:var(--p)}
+.stlist{display:flex;flex-direction:column;gap:8px}
+.stlist div{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.6);border:1px solid var(--gline);font-size:13px;line-height:1.5}
+.stlist .bd{flex:none;margin-top:2px;min-width:118px;text-align:center}
+/* lite (HP lama) / tanpa dukungan blur / pengguna minta kurangi transparansi */
+html.lite .card,html.lite .search,html.lite .rail,html.lite .bnav,html.lite .seg,html.lite .helpb,html.lite .md,html.lite .hero .in{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.93)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.search,.rail,.bnav,.seg,.helpb,.md,.hero .in{background:rgba(255,255,255,.93)}}
+@media (prefers-reduced-transparency:reduce){.card,.search,.rail,.bnav,.seg,.helpb,.md,.hero .in{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1180px){.app{grid-template-columns:96px minmax(0,1fr)}}
+@media (max-width:820px){
+  .app{grid-template-columns:minmax(0,1fr);padding:14px 14px 104px}
+  .hello h1{font-size:24px}
+  .top{flex-wrap:wrap}
+  .helpb{width:38px;height:38px;font-size:16px}
+  .hero{height:auto;background-size:auto 220px;background-position:70% top}
+  .hero .in{margin:0;padding:196px 18px 18px;max-width:none;border-radius:0;background:linear-gradient(180deg,transparent 0,transparent 150px,rgba(255,255,255,.62) 205px);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hero video{height:220px;bottom:auto}
+  .hero .vbtn{top:176px;bottom:auto}
+  .hero h3{font-size:22px}
+  .bnav{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:24px}
+  .bnav .nav{width:auto;min-height:56px;padding:6px 2px 5px;gap:3px;border-radius:16px}
+  .bnav .nav .ico,.bnav .nav .ico img{width:26px;height:26px}
+  .bnav .nav .lb{font-size:10px}
+  .lead{font-size:13px;margin-bottom:12px}
+  .stlist .bd{min-width:96px}
+}
+@media (max-width:360px){.bnav .nav .lb{font-size:9px}}
 </style>
 </head>
 <body>
 <div class="app">
   <!-- RAIL (desktop) -->
   <aside class="rail" aria-label="Menu">
-    <div class="logo">AV</div>
-    <button class="nav" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tip">Beranda</span></button>
-    <button class="nav" data-go="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tip">Cari alat</span></button>
-    <button class="nav" data-go="kotak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg><span class="tip">Kotak &amp; angkut</span></button>
-    <button class="nav" data-go="tagih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7"/></svg><span class="tip">Tagih pinjaman</span></button>
-    <button class="nav" data-go="ringkas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="tip">Ringkasan</span></button>
+    <div class="logo" title="Inventaris Audio Video">AV</div>
+    <button class="nav" data-go="home" aria-label="Beranda" title="Beranda"><span class="ico" data-ico="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="lb">Beranda</span></button>
+    <button class="nav" data-go="cari" aria-label="Cari alat" title="Cari alat"><span class="ico" data-ico="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="lb">Cari</span></button>
+    <button data-act="add" class="nav nav-add" aria-label="Tambah alat" title="Tambah alat"><span class="ico" data-ico="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="lb">Tambah</span></button>
+    <button class="nav" data-go="kotak" aria-label="Kotak & angkut" title="Kotak & angkut"><span class="ico" data-ico="kotak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span class="lb">Kotak</span></button>
+    <button class="nav" data-go="tagih" aria-label="Tagih pinjaman" title="Tagih pinjaman"><span class="ico" data-ico="tagih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="lb">Tagih</span></button>
+    <button class="nav" data-go="ringkas" aria-label="Ringkasan" title="Ringkasan"><span class="ico" data-ico="ringkas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="lb">Ringkasan</span></button>
+    <button class="nav nav-help" data-act="help" aria-label="Cara pakai" title="Cara pakai"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></span><span class="lb">Cara pakai</span></button>
     <div class="live" id="live"><span class="dot"></span><span id="liveTx">…</span></div>
   </aside>
 
   <!-- MAIN -->
   <main style="min-width:0">
     <div class="top">
-      <div class="hello"><small id="greet">Selamat datang 👋</small><h1><button data-act="setMe" id="meName" title="Ubah nama yang tampil ke rekan">Saudara</button></h1></div>
+      <div class="hello"><small><span id="greet">Selamat datang</span><button data-act="setMe" id="meName" class="me" title="Ubah nama Saudara">Isi nama Saudara</button></small><h1 id="pageTitle">Beranda</h1></div>
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="Cari alat, peminjam, nomor seri… (salah ketik pun ketemu)"><kbd>/</kbd></label>
       <div class="avs" id="avs" title="Sedang membuka aplikasi"></div>
+      <button class="helpb" data-act="help" aria-label="Cara pakai" title="Cara pakai">?</button>
     </div>
     <div id="banners"></div>
 
     <!-- BERANDA -->
     <section data-view="home">
-      <div class="hero">
+      <div class="hero" id="hero">
         <div class="in">
           <span class="eyebrow"><span class="dot" style="width:7px;height:7px"></span> Departemen Audio Video</span>
           <h3 id="heroTitle">Memuat data…</h3>
           <p id="heroSub">&nbsp;</p>
           <div class="prog"><i id="heroProg" style="width:0"></i></div>
-          <div class="row" style="flex-wrap:wrap"><button class="btn" data-act="add">＋ Tambah Alat</button><button class="btn ghost" data-go="kotak">🚚 Status Angkut</button></div>
+          <div class="row" style="flex-wrap:wrap"><button class="btn" data-act="add">＋ Tambah alat</button><button class="btn ghost" data-go="kotak">🚚 Ubah status angkut</button></div>
         </div>
       </div>
       <div class="stats">
-        <button class="card stat" data-act="filter" data-st="di kotak"><img src="assets/icons/case.webp" alt=""><div><b id="sKotak">0</b><span>Di kotak</span></div></button>
-        <button class="card stat" data-act="filter" data-st="dipakai di gedung"><img src="assets/icons/mic.webp" alt=""><div><b id="sPakai">0</b><span>Dipakai di gedung</span></div><em style="background:color-mix(in srgb,var(--p) 15%,transparent);color:var(--p)">LIVE</em></button>
-        <button class="card stat" data-act="filter" data-st="Selesai masuk kotak"><img src="assets/icons/checklist.webp" alt=""><div><b id="sSelesai">0</b><span>Selesai masuk kotak</span></div></button>
-        <button class="card stat" data-act="filter" data-st="RUSAK"><img src="assets/icons/damage.webp" alt=""><div><b id="sRusak">0</b><span>Rusak / hilang</span></div><em id="sRusakTag" style="background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)" hidden>Cek</em></button>
+        <button class="card stat" data-act="filter" data-st="di kotak"><img src="assets/icons/case.webp" alt=""><div><b id="sKotak">0</b><span>Di kotak<small>belum dipakai</small></span></div></button>
+        <button class="card stat" data-act="filter" data-st="dipakai di gedung"><img src="assets/icons/mic.webp" alt=""><div><b id="sPakai">0</b><span>Dipakai di gedung<small>sedang dipinjam</small></span></div><em style="background:color-mix(in srgb,var(--p) 15%,transparent);color:var(--p)">LIVE</em></button>
+        <button class="card stat" data-act="filter" data-st="Selesai masuk kotak"><img src="assets/icons/checklist.webp" alt=""><div><b id="sSelesai">0</b><span>Sudah kembali<small>selesai masuk kotak</small></span></div></button>
+        <button class="card stat" data-act="filter" data-st="RUSAK"><img src="assets/icons/damage.webp" alt=""><div><b id="sRusak">0</b><span>Rusak / hilang<small>perlu diperiksa</small></span></div><em id="sRusakTag" style="background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)" hidden>Cek</em></button>
       </div>
-      <div class="sec-h"><h2>Kotak</h2><span class="n" id="boxCount"></span><span class="sp"></span>
+      <div class="sec-h"><h2>Kotak</h2><span class="n" id="boxCount"></span><button class="infob" data-act="statusInfo" aria-label="Arti status">ⓘ Arti status</button><span class="sp"></span>
         <div class="legend"><span><i style="background:var(--p2)"></i>di kotak</span><span><i style="background:var(--ok)"></i>selesai</span><span><i style="background:var(--p)"></i>dipakai</span><span><i style="background:var(--bad)"></i>rusak/hilang</span></div>
       </div>
       <div class="boxes" id="boxes"></div>
@@ -341,7 +448,8 @@ textarea.inp{resize:vertical;min-height:70px}
 
     <!-- CARI -->
     <section data-view="cari" hidden>
-      <div class="sec-h" style="margin-top:0"><h2>Cari alat</h2><span class="count" id="cariCount">0 alat</span></div>
+      <p class="lead">Ketik nama alat, nama peminjam, atau nomor seri di kolom pencarian di atas. Salah ketik sedikit tetap ketemu. Ketuk alat untuk melihat detail, meminjam, atau mengembalikan.</p>
+      <div class="sec-h first" style="margin-top:0"><h2 class="dup">Cari alat</h2><span class="count" id="cariCount">0 alat</span></div>
       <div class="filters">
         <select class="sel" id="fBox"></select>
         <select class="sel" id="fSt">
@@ -358,7 +466,8 @@ textarea.inp{resize:vertical;min-height:70px}
 
     <!-- KOTAK -->
     <section data-view="kotak" hidden>
-      <div class="sec-h" style="margin-top:0"><h2>Kotak &amp; status angkut</h2><span class="sp"></span><button class="btn sm soft" data-act="addBox">＋ Kotak baru</button></div>
+      <div class="sec-h first" style="margin-top:0"><h2 class="dup">Kotak &amp; status angkut</h2><span class="sp"></span><button class="btn sm soft" data-act="addBox">＋ Kotak baru</button></div>
+      <p class="lead">Pilih kotak, lalu ubah status angkutnya (Gudang → Gedung → Gudang). Di bawahnya ada isi kotak beserta tombol Pinjam, Edit, dan Pindahkan.</p>
       <div class="kgrid">
         <div class="card klist" id="klist"></div>
         <div style="min-width:0">
@@ -370,7 +479,8 @@ textarea.inp{resize:vertical;min-height:70px}
 
     <!-- TAGIH -->
     <section data-view="tagih" hidden>
-      <div class="sec-h" style="margin-top:0"><h2>Tagih pinjaman</h2></div>
+      <div class="sec-h first" style="margin-top:0"><h2 class="dup">Tagih pinjaman</h2></div>
+      <p class="lead">Lihat alat yang masih dipinjam dan belum kembali ke kotak, lalu salin daftarnya untuk diingatkan lewat WhatsApp.</p>
       <div class="seg" id="seg">
         <button data-sub="pic" class="on">Tagihan PIC</button>
         <button data-sub="peminjam">Per peminjam</button>
@@ -381,7 +491,8 @@ textarea.inp{resize:vertical;min-height:70px}
 
     <!-- RINGKASAN -->
     <section data-view="ringkas" hidden>
-      <div class="sec-h" style="margin-top:0"><h2>Ringkasan</h2><span class="sp"></span><a class="link" id="sheetLink" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/18BsggkoyTDQHLOvNkuprq1b1IYr-REo0xCynvyqItLA/edit">Buka Google Sheet ↗</a></div>
+      <div class="sec-h first" style="margin-top:0"><h2 class="dup">Ringkasan</h2><span class="sp"></span><a class="link" id="sheetLink" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/18BsggkoyTDQHLOvNkuprq1b1IYr-REo0xCynvyqItLA/edit">Buka Google Sheet ↗</a></div>
+      <p class="lead">Ringkasan yang perlu diperhatikan: siapa yang masih meminjam, alat rusak atau hilang, barang titipan, dan posisi tiap kotak.</p>
       <div class="r2">
         <div class="card rpanel"><div class="row"><h2>Peminjam aktif</h2><span class="sp"></span><span class="count" id="rPemCount">0</span></div><div class="list" id="rPem"></div></div>
         <div class="card rpanel"><div class="row"><h2>Rusak / hilang</h2><span class="sp"></span><span class="count" id="rRusakCount">0</span></div><div class="list" id="rRusak"></div></div>
@@ -400,13 +511,13 @@ textarea.inp{resize:vertical;min-height:70px}
 </div>
 
 <nav class="bnav" aria-label="Menu">
-  <button class="nav" data-go="home" aria-label="Beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
-  <button class="nav" data-go="kotak" aria-label="Kotak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg></button>
-  <span style="width:64px"></span>
-  <button class="nav" data-go="tagih" aria-label="Tagih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7"/></svg></button>
-  <button class="nav" data-go="ringkas" aria-label="Ringkasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+  <button class="nav" data-go="home" aria-label="Beranda" title="Beranda"><span class="ico" data-ico="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="lb">Beranda</span></button>
+  <button class="nav" data-go="cari" aria-label="Cari alat" title="Cari alat"><span class="ico" data-ico="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="lb">Cari</span></button>
+  <button data-act="add" class="nav nav-add" aria-label="Tambah alat" title="Tambah alat"><span class="ico" data-ico="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="lb">Tambah</span></button>
+  <button class="nav" data-go="kotak" aria-label="Kotak & angkut" title="Kotak & angkut"><span class="ico" data-ico="kotak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span class="lb">Kotak</span></button>
+  <button class="nav" data-go="tagih" aria-label="Tagih pinjaman" title="Tagih pinjaman"><span class="ico" data-ico="tagih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="lb">Tagih</span></button>
+  <button class="nav" data-go="ringkas" aria-label="Ringkasan" title="Ringkasan"><span class="ico" data-ico="ringkas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="lb">Ringkasan</span></button>
 </nav>
-<button class="fab" data-act="add" aria-label="Tambah alat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <datalist id="dlNama"></datalist>
 <div id="layer"></div>
@@ -683,9 +794,9 @@ function counts(list) {
 function renderHome() {
   const all = allItems(), c = counts(all), boxes = boxList();
   const aman = all.filter(x => x.status !== 'dipakai di gedung' && x.kondisi === 'Baik').length;
-  $('#heroTitle').textContent = all.length ? `${aman} dari ${all.length} alat aman di kotak.` : 'Belum ada alat.';
+  $('#heroTitle').textContent = all.length ? `${aman} dari ${all.length} alat siap di kotak.` : 'Belum ada alat.';
   const pulang = boxes.filter(b => b.status === 'Tiba di Gudang' || b.status === 'Tidak Dibawa').length;
-  $('#heroSub').textContent = `${boxes.length} kotak (${pulang} di gudang). ${c.pakai} alat sedang dipakai di gedung, ${c.rusak} perlu diperiksa${c.titip ? ', ' + c.titip + ' titipan' : ''}.`;
+  $('#heroSub').textContent = `${c.pakai} alat sedang dipakai di gedung · ${c.rusak} rusak/hilang perlu dicek · ${pulang} dari ${boxes.length} kotak ada di gudang.`;
   $('#heroProg').style.width = (all.length ? Math.round(aman / all.length * 100) : 0) + '%';
   $('#sKotak').textContent = c.kotak; $('#sPakai').textContent = c.pakai; $('#sSelesai').textContent = c.selesai; $('#sRusak').textContent = c.rusak;
   $('#sRusakTag').hidden = !c.rusak;
@@ -699,7 +810,7 @@ function renderHome() {
       <span class="tag" ${d ? 'style="background:color-mix(in srgb,var(--p) 13%,transparent);color:var(--p)"' : ''}>${d ? d + ' dipakai' : its.length ? 'lengkap' : 'kosong'}</span>
       <h4>${esc(b.name)}</h4><div class="n">${its.length} alat${r ? ` · <b style="color:var(--bad)">${r} rusak/hilang</b>` : ''}</div>
       <div class="bar">${[[k, 'var(--p2)'], [s, 'var(--ok)'], [d, 'var(--p)'], [r, 'var(--bad)']].map(([v, col]) => `<i style="width:${v / t * 100}%;background:${col}"></i>`).join('')}</div>
-      <div class="trk"><span>Gudang</span><div class="rail2"><i style="width:${pos}%"></i><b></b><img src="assets/icons/truck.webp" style="left:clamp(12px,${pos}%,calc(100% - 12px))" alt=""></div><span>Gudang</span></div>
+      <div class="trk2" title="Posisi kotak: ${esc(st.label)}"><div class="rail2"><i style="width:${pos}%"></i><b></b><img src="assets/icons/truck.webp" style="left:clamp(14px,${pos}%,calc(100% - 14px))" alt=""></div><div class="trl"><span>Gudang</span><span>Gedung</span><span>Gudang</span></div></div>
       <div class="st-line"><span>${st.icon}</span>${esc(st.key)}<span class="mute" style="font-weight:600;margin-left:auto;font-size:11px">${esc(b.updatedStr && b.updatedStr !== '-' ? b.updatedStr : '')}</span></div>
     </button>`;
   }).join('') || '<div class="empty-box">Belum ada kotak.</div>';
@@ -858,7 +969,7 @@ function renderAvatars() {
   const list = Object.entries(S.online).filter(([, v]) => v && (!v.ts || v.ts > cut)).map(([k, v]) => ({ k, name: v.name || 'Tamu' }));
   const seen = new Set(), uniq = list.filter(x => { const key = x.k === CLIENT_ID ? '__me' : x.name; if (seen.has(key)) return false; seen.add(key); return true; });
   const show = uniq.slice(0, 4), more = uniq.length - show.length;
-  $('#avs').innerHTML = show.map(x => `<div class="av" style="background:${colorOf(x.name)}" title="${esc(x.name)}${x.k === CLIENT_ID ? ' (Anda)' : ''}">${esc(initials(x.name))}</div>`).join('') + (more > 0 ? `<div class="av" style="background:#8A97B3">+${more}</div>` : '');
+  $('#avs').innerHTML = show.map(x => `<div class="av" style="background:${colorOf(x.name)}" title="${esc(x.name)}${x.k === CLIENT_ID ? ' (Saudara)' : ''}">${esc(initials(x.name))}</div>`).join('') + (more > 0 ? `<div class="av" style="background:#8A97B3">+${more}</div>` : '');
   $('#avs').title = uniq.length + ' orang sedang membuka aplikasi: ' + uniq.map(x => x.name).join(', ');
 }
 
@@ -877,13 +988,15 @@ function renderConn() {
 
 function greet() {
   const h = new Date().getHours();
-  $('#greet').textContent = (h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam') + ' 👋';
-  $('#meName').textContent = S.me || 'Ketuk untuk isi nama';
+  $('#greet').textContent = (h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam') + (S.me ? ',' : ' 👋 ·');
+  $('#meName').textContent = S.me ? S.me + ' ✎' : 'Isi nama Saudara';
 }
 
 /* ============================ NAVIGASI ============================ */
+const PAGE_TITLES = { home: 'Beranda', cari: 'Cari alat', kotak: 'Kotak & status angkut', tagih: 'Tagih pinjaman', ringkas: 'Ringkasan' };
 function go(v) {
   S.view = v;
+  $('#pageTitle').textContent = PAGE_TITLES[v] || 'Beranda';
   $$('section[data-view]').forEach(s => s.hidden = s.dataset.view !== v);
   $$('[data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v && b.classList.contains('nav')));
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1268,7 +1381,8 @@ const ACT = {
   gotoPic: d => { S.sub = 'pic'; S.pic = d.name; renderTagih(); go('tagih'); },
   wa: (d, el) => copyWa(d.text, el), zoom: (d, el) => zoom(el.src),
   resetDemo: async () => { if (await confirmBox('Kembalikan semua data contoh seperti semula?')) API.reset(); },
-  setMe: async () => { const n = await promptBox('Nama Anda (tampil ke rekan sebagai sedang online). Formulir tetap meminta nama setiap kali.', S.me, '👋 Nama Anda', 'Simpan'); if (n === null) return; S.me = n; lsSet('av2_nama_online', n); greet(); API.updatePresence(); }
+  help: () => openHelp(), statusInfo: () => openStatusInfo(), heroPause: (d, el) => { const v = $('#hero video'); if (!v) return; if (v.paused) { v.play(); el.textContent = '❚❚'; el.setAttribute('aria-label', 'Jeda animasi'); } else { v.pause(); el.textContent = '▶'; el.setAttribute('aria-label', 'Putar animasi'); } },
+  setMe: async () => { const n = await promptBox('Nama Saudara (tampil ke rekan sebagai sedang online). Formulir tetap meminta nama setiap kali.', S.me, '👋 Nama Saudara', 'Simpan'); if (n === null) return; S.me = n; lsSet('av2_nama_online', n); greet(); API.updatePresence(); }
 };
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
@@ -1296,6 +1410,59 @@ addEventListener('offline', () => { S.conn = 'off'; renderConn(); });
 setInterval(() => { renderFeed(); }, 30000);
 
 /* ============================ MULAI ============================ */
+
+/* ============================ R2: ikon, hero, bantuan ============================ */
+const QS = new URLSearchParams(location.search);
+const ICON_STYLE = ['kaca', 'clay', 'garis'].includes(QS.get('ikon')) ? QS.get('ikon') : 'clay';
+const HERO = ['a', 'b', 'c', 'd', 'e', 'lama'].includes(QS.get('hero')) ? QS.get('hero') : 'e';
+const POSTER = ['1', '2', '3'].includes(QS.get('poster')) ? QS.get('poster') : '3';
+(function applyLook() {
+  try { if ((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) document.documentElement.classList.add('lite'); } catch (e) {}
+  if (ICON_STYLE !== 'garis') $$('[data-ico]').forEach(s => { s.innerHTML = `<img src="assets/nav/${ICON_STYLE}/${s.dataset.ico}.webp" alt="">`; });
+  const hero = $('#hero'), img = { a: 'hero-3d.webp', b: 'hero-iso.webp', c: 'hero-ilus.webp', d: 'hero-3d.webp', e: 'hero-3d.webp', lama: 'hero-a-soft.webp' }[HERO];
+  hero.style.backgroundImage = `url(assets/${img})`;
+  if (HERO === 'd' || HERO === 'e') {
+    const v = document.createElement('video');
+    Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches, poster: 'assets/hero-3d.webp', preload: 'metadata' });
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.innerHTML = `<source src="assets/${HERO === 'e' ? 'hero-e' : 'hero-3d'}.mp4" type="video/mp4">`;
+    hero.prepend(v);
+    hero.insertAdjacentHTML('beforeend', `<button class="vbtn" data-act="heroPause" aria-label="${v.autoplay ? 'Jeda animasi' : 'Putar animasi'}">${v.autoplay ? '❚❚' : '▶'}</button>`);
+  }
+  const ps = $('.poster'); if (ps) ps.style.backgroundImage = `url(assets/poster-${POSTER}.webp)`;
+})();
+const STATUS_INFO = [
+  ['k', 'Di kotak', 'Alat ada di dalam kotaknya dan belum dipakai.'],
+  ['d', 'Dipakai di gedung', 'Alat sedang dipinjam atau dipasang di gedung. Peminjam dan petugas (PIC) tercatat, jadi bisa ditagih.'],
+  ['s', 'Sudah kembali', 'Alat sudah dikembalikan ke kotak setelah dipakai (status "Selesai masuk kotak"). Saat kotak ditandai "Tiba di Gudang", semuanya kembali menjadi "Di kotak".'],
+  ['r', 'Rusak / hilang', 'Kondisi alat perlu diperiksa. Statusnya tetap ikut kotak, tetapi ditandai merah.'],
+  ['t', 'Titipan', 'Alat sedang dititipkan di kotak lain. Kotak asalnya tetap tercatat, dan ada tombol "Ke asal" untuk memulangkannya.']
+];
+function openStatusInfo() {
+  modal({ title: 'ⓘ Arti status alat', body: `<div class="stlist">${STATUS_INFO.map(([c, n, t]) => `<div><span class="bd ${c}">${n}</span><span>${t}</span></div>`).join('')}</div>
+    <p class="note" style="margin-top:14px"><b>"Siap"</b> di Beranda = alat ada di kotak (belum dipakai atau sudah kembali) dan kondisinya baik.</p><p class="note">Status kotak (angkut): Tidak Dibawa → Siap ke Gedung → Diangkut ke Gedung → Tiba di Gedung → Siap ke Gudang → Diangkut ke Gudang → Tiba di Gudang. Kotak tidak bisa dipulangkan selama masih ada alat yang dipakai di gedung.</p>`, foot: '<button class="btn" data-close>Mengerti</button>' });
+}
+const GUIDE = [
+  ['cari', 'Cari alat', 'Ketik nama alat, peminjam, atau nomor seri di kolom pencarian. Salah ketik sedikit tetap ketemu. Ketuk alat untuk melihat foto dan detailnya.'],
+  ['tagih', 'Pinjam & kembalikan', 'Di detail alat, tekan <b>Pinjam</b> lalu isi nama peminjam dan petugas (PIC). Saat alat kembali, tekan <b>Masuk kotak</b>. Setiap formulir meminta nama Saudara supaya tercatat siapa yang mengubah.'],
+  ['kotak', 'Kotak & angkut', 'Menu <b>Kotak</b> menunjukkan isi tiap kotak dan posisinya: Gudang → Gedung → Gudang. Tekan <b>Lanjut</b> untuk memajukan statusnya. "Tiba di Gudang" mengembalikan semua alat di kotak itu ke status "Di kotak".'],
+  ['add', 'Tambah & ubah', 'Tombol <b>Tambah</b> untuk alat baru (bisa dengan foto). Semua perubahan langsung terlihat oleh semua orang dan tersimpan ke Google Sheet.']
+];
+function openHelp() {
+  let i = 0;
+  const icon = k => ICON_STYLE === 'garis' ? `assets/icons/${{ cari: 'checklist', tagih: 'borrow', kotak: 'case', add: 'case' }[k]}.webp` : `assets/nav/${ICON_STYLE}/${k}.webp`;
+  const m = modal({ title: '👋 Cara pakai aplikasi', body: '<div data-g></div><div class="gdots" data-dots></div>', foot: '<button class="btn ghost" data-close>Tutup</button><button class="btn" data-next>Lanjut</button>' });
+  const draw = () => {
+    const [k, t, p] = GUIDE[i];
+    m.q('[data-g]').innerHTML = `<div class="guide"><div class="gstep"><img src="${icon(k)}" alt=""><div><b>${i + 1}. ${t}</b><p>${p}</p></div></div>${i === GUIDE.length - 1 ? '<p class="note">Arti tiap status ada di tombol <b>ⓘ Arti status</b> di Beranda. Panduan ini bisa dibuka lagi lewat tombol <b>?</b> di pojok atas.</p>' : ''}</div>`;
+    m.q('[data-dots]').innerHTML = GUIDE.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('');
+    m.q('[data-next]').textContent = i === GUIDE.length - 1 ? 'Mulai pakai' : 'Lanjut';
+  };
+  m.q('[data-next]').onclick = () => { if (i < GUIDE.length - 1) { i++; draw(); } else m.close(); };
+  draw(); lsSet('av2_panduan', '1');
+}
+if (!lsGet('av2_panduan')) setTimeout(openHelp, 900);
+
 const CLIENT_ID = (() => { let c = lsGet('av2_client'); if (!c) { c = newId(); lsSet('av2_client', c); } return c; })();
 greet();
 go(['home', 'cari', 'kotak', 'tagih', 'ringkas'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');

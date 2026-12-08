@@ -1,6 +1,7 @@
 // Cache aplikasi agar tetap bisa dibuka tanpa sinyal. Data alat disimpan oleh Firestore sendiri.
-const CACHE = 'av2-shell-v1';
-const SHELL = ['./', 'index.html', 'assets/hero-a-soft.webp', 'assets/vertical.webp',
+const CACHE = 'av2-shell-v2';
+const SHELL = ['./', 'index.html', 'assets/hero-3d.webp', 'assets/poster-3.webp',
+  ...['home', 'cari', 'add', 'kotak', 'tagih', 'ringkas'].map(n => `assets/nav/clay/${n}.webp`),
   ...['case', 'camera', 'mic', 'mixer', 'cable', 'checklist', 'truck', 'damage', 'borrow'].map(n => `assets/icons/${n}.webp`)];
 
 self.addEventListener('install', e => {
@@ -15,6 +16,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // Jangan ganggu koneksi data Firebase / Google
   if (/firestore\.googleapis|firebasedatabase|googleapis\.com\/identitytoolkit|script\.google/.test(url.href)) return;
+  // Video hero dibiarkan ke jaringan (permintaan Range tidak bisa disimpan di cache)
+  if (url.pathname.endsWith('.mp4')) return;
   const sameOrigin = url.origin === location.origin;
   const isLib = /gstatic\.com\/firebasejs|cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(url.href);
   if (sameOrigin && (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/'))) {
