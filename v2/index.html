@@ -261,6 +261,9 @@ textarea.inp{resize:vertical;min-height:70px}
 .photo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .filebtn{position:relative;overflow:hidden}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+/* kamera hanya untuk perangkat sentuh (HP/tablet); di komputer cukup pilih berkas */
+.filebtn.cam{display:none}.g-hp{display:none}
+@media (pointer:coarse){.filebtn.cam{display:inline-flex}.g-hp{display:inline}.g-pc{display:none}}
 /* ---- toast / hore / zoom ---- */
 .toast{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:120;background:var(--ink);color:#fff;padding:13px 20px;border-radius:99px;font-size:14px;font-weight:800;box-shadow:0 20px 40px -12px #0006;display:flex;gap:10px;align-items:center;animation:pop .2s;max-width:calc(100vw - 32px)}
 .toast.hore{background:linear-gradient(135deg,var(--p),var(--p2))}
@@ -410,6 +413,13 @@ html.lite .card,html.lite .search,html.lite .rail,html.lite .bnav,html.lite .seg
   .stlist .bd{min-width:96px}
 }
 @media (max-width:360px){.bnav .nav .lb{font-size:9px}}
+.pgrp{margin-top:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.6);border:1px solid var(--line)}
+.pgrp h4{font-size:14px;font-weight:800;display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.pgrp .row .inp{flex:1}
+.pnames{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:99px;background:#fff;font-size:13px;font-weight:700;border:1px solid var(--line)}
+.pchip button{width:26px;height:26px;border-radius:50%;color:var(--bad);font-weight:800}
+.pchip.add{padding:7px 12px;color:var(--p);border-style:dashed}
 </style>
 </head>
 <body>
@@ -497,10 +507,11 @@ html.lite .card,html.lite .search,html.lite .rail,html.lite .bnav,html.lite .seg
       <div class="sec-h first" style="margin-top:0"><h2 class="dup">Tagih pinjaman</h2></div>
       <p class="lead">Lihat alat yang masih dipinjam dan belum kembali ke kotak, lalu salin daftarnya untuk diingatkan lewat WhatsApp.</p>
       <div class="seg" id="seg">
-        <button data-sub="pic" class="on">Tagihan PIC</button>
-        <button data-sub="peminjam">Per peminjam</button>
+        <button data-sub="pic" class="on">Petugas inventaris</button>
+        <button data-sub="peminjam">Personel AV</button>
         <button data-sub="penginput">Riwayat input</button>
       </div>
+      <button class="btn soft sm" data-act="personel" style="margin-bottom:12px">👥 Atur daftar nama</button>
       <div id="tagihBody"></div>
     </section>
 
@@ -509,7 +520,7 @@ html.lite .card,html.lite .search,html.lite .rail,html.lite .bnav,html.lite .seg
       <div class="sec-h first" style="margin-top:0"><h2 class="dup">Ringkasan</h2><span class="sp"></span><a class="link" id="sheetLink" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/18BsggkoyTDQHLOvNkuprq1b1IYr-REo0xCynvyqItLA/edit">Buka Google Sheet ↗</a></div>
       <p class="lead">Ringkasan yang perlu diperhatikan: siapa yang masih meminjam, alat rusak atau hilang, barang titipan, dan posisi tiap kotak.</p>
       <div class="r2">
-        <div class="card rpanel"><div class="row"><h2>Peminjam aktif</h2><span class="sp"></span><span class="count" id="rPemCount">0</span></div><div class="list" id="rPem"></div></div>
+        <div class="card rpanel"><div class="row"><h2>Personel AV yang meminjam</h2><span class="sp"></span><span class="count" id="rPemCount">0</span></div><div class="list" id="rPem"></div></div>
         <div class="card rpanel"><div class="row"><h2>Rusak / hilang</h2><span class="sp"></span><span class="count" id="rRusakCount">0</span></div><div class="list" id="rRusak"></div></div>
         <div class="card rpanel"><div class="row"><h2>Barang titipan</h2><span class="sp"></span><span class="count" id="rTitCount">0</span></div><div class="list" id="rTit"></div></div>
         <div class="card rpanel"><div class="row"><h2>Status angkut kotak</h2><span class="sp"></span><span class="count" id="rBoxCount">0</span></div><div class="list" id="rBox"></div></div>
@@ -520,7 +531,7 @@ html.lite .card,html.lite .search,html.lite .rail,html.lite .bnav,html.lite .seg
   <!-- SAMPING (desktop lebar) -->
   <aside class="side"><div class="side-in">
     <div class="card panel"><div class="row"><h2>Aktivitas langsung</h2><span class="sp"></span><span class="dot"></span></div><ul class="feed" data-feed></ul></div>
-    <div class="card panel"><div class="row"><h2>Tagihan PIC</h2><span class="sp"></span><button class="link" data-go="tagih">Semua</button></div><div id="sidePic"></div></div>
+    <div class="card panel"><div class="row"><h2>Tagihan petugas</h2><span class="sp"></span><button class="link" data-go="tagih">Semua</button></div><div id="sidePic"></div></div>
     <div class="poster"><div><h5>Semua alat pulang lengkap.</h5><p>Tandai “Tiba di Gudang” dan semua barang di kotak itu otomatis kembali berstatus di kotak.</p></div></div>
   </div></aside>
 </div>
@@ -597,7 +608,7 @@ const iconFor = n => { for (const [r, i] of ICONS) if (r.test(n)) return i; retu
 
 /* ============================ STATE ============================ */
 const S = {
-  boxes: {}, items: {}, feed: [], online: {},
+  boxes: {}, items: {}, feed: [], online: {}, personel: { av: [], petugas: [] },
   view: 'home', fBox: 'ALL', fSt: 'ALL', curBox: null, sub: 'pic', pic: '', pem: '', pin: '',
   conn: 'load', pending: false, demo: false, me: lsGet('av2_nama_online') || '', ready: false
 };
@@ -636,6 +647,7 @@ async function makeFirebaseAPI() {
         onFeed(snap.docs.map(d => { const x = d.data({ serverTimestamps: 'estimate' }); return { id: d.id, ...x, ms: x.ts && x.ts.toMillis ? x.ts.toMillis() : Date.now() }; }));
       }, () => {});
     },
+    listenPersonel(cb) { fs.onSnapshot(fs.doc(db, 'config', 'personel'), d => cb(d.exists() ? d.data() : {}), () => {}); },
     async write(ops) {
       const b = fs.writeBatch(db);
       for (const o of ops) {
@@ -687,6 +699,7 @@ function makeDemoAPI() {
       };
       subs.push(f); setTimeout(f, 150);
     },
+    listenPersonel(cb) { const f = () => cb((db.config && db.config.personel) || {}); subs.push(f); setTimeout(f, 150); },
     async write(ops) {
       for (const o of ops) {
         if (o.col === 'photos') { if (o.op === 'delete') delete photos[o.id]; else photos[o.id] = o.data.data; continue; }
@@ -781,7 +794,7 @@ function subLine(it, o = {}) {
   (o.before || []).forEach(t => p.push(esc(t)));
   if (it.peminjam) p.push(`<span class="pm">${esc(it.peminjam)}</span>`);
   if (it.serial) p.push('No. Seri ' + esc(it.serial));
-  if (o.pic && it.petugas) p.push('PIC ' + esc(it.petugas));
+  if (o.pic && it.petugas) p.push('Petugas ' + esc(it.petugas));
   (o.after || []).forEach(t => p.push(t));
   return p.length ? `<div class="sub">${p.join('<i>•</i>')}</div>` : '';
 }
@@ -905,9 +918,9 @@ function renderTagih() {
   $$('#seg button').forEach(b => b.classList.toggle('on', b.dataset.sub === S.sub));
   const all = allItems(), el = $('#tagihBody');
   if (S.sub === 'pic') {
-    const pics = [...new Set(all.filter(x => x.petugas).map(x => x.petugas))].sort(sortNama);
+    const pics = cleanNames([...personList('petugas'), ...all.map(x => x.petugas)]);
     if (S.pic && !pics.includes(S.pic)) pics.push(S.pic);
-    let h = nameSel('selPic', '— Pilih petugas inventaris (PIC) —', pics, S.pic);
+    let h = nameSel('selPic', '— Pilih petugas inventaris —', pics, S.pic);
     if (S.pic) {
       const act = all.filter(x => x.petugas === S.pic && x.status === 'dipakai di gedung');
       const map = {}; act.forEach(it => { (map[it.peminjam || 'Tanpa Nama'] ||= []).push(it); });
@@ -916,12 +929,12 @@ function renderTagih() {
       h += cl.length ? `<div class="list">${cl.map(c => `<div class="grp"><h4><span class="av" style="width:30px;height:30px;border:0;margin:0;font-size:11px;background:${colorOf(c)}">${esc(initials(c))}</span><span style="flex:1;min-width:0;word-break:break-word">${esc(c)}</span><span class="count">${map[c].length} alat</span></h4>
         ${map[c].map(it => `<div class="rw"><div><b>${esc(it.nama)}${it.serial ? ' · ' + esc(it.serial) : ''}</b><small>${esc(boxName(it.boxId))}${it.lokasi ? ' · ' + esc(it.lokasi) : ''}</small></div><button class="btn xs ok" data-act="quickReturn" data-id="${it.id}">Masuk kotak</button></div>`).join('')}
         <button class="btn wa wide sm" style="margin-top:12px" data-act="wa" data-text="${esc(waText(c, map[c]))}">📋 Salin ke WhatsApp</button></div>`).join('')}</div>`
-        : `<div class="empty-box good" style="margin-top:14px">🎉 Semua pinjaman PIC ${esc(S.pic)} sudah kembali!</div>`;
+        : `<div class="empty-box good" style="margin-top:14px">🎉 Semua pinjaman yang ditangani ${esc(S.pic)} sudah kembali!</div>`;
     }
     el.innerHTML = h;
   } else if (S.sub === 'peminjam') {
-    const names = [...new Set(all.filter(x => x.peminjam).map(x => x.peminjam))].sort(sortNama);
-    let h = nameSel('selPem', '— Pilih nama peminjam —', names, S.pem);
+    const names = cleanNames([...personList('av'), ...all.map(x => x.peminjam)]);
+    let h = nameSel('selPem', '— Pilih personel AV —', names, S.pem);
     if (S.pem) {
       const its = all.filter(x => x.peminjam === S.pem), belum = its.filter(x => x.status === 'dipakai di gedung');
       h += `<div class="list" style="margin-top:14px">${its.map(it => itemRow(it, { pic: true, acts: it.status === 'dipakai di gedung' ? `<button class="btn xs ok" data-act="quickReturn" data-id="${it.id}">Masuk kotak</button>` : '' })).join('')}</div>`;
@@ -943,7 +956,7 @@ function renderRingkas() {
   dip.forEach(it => { (map[it.peminjam || 'Tanpa Nama'] ||= []).push(it); });
   const keys = Object.keys(map).sort(sortNama);
   $('#rPemCount').textContent = keys.length;
-  $('#rPem').innerHTML = keys.length ? keys.map(n => `<button class="it" data-act="gotoPem" data-name="${esc(n)}"><span class="av" style="width:38px;height:38px;border:0;margin:0;background:${colorOf(n)}">${esc(initials(n))}</span><span class="tx"><div class="nm" style="color:var(--vio)">${esc(n)}</div><div class="sub">PIC ${esc(map[n][0].petugas || '-')}</div></span><span class="count" style="background:var(--vio);color:#fff">${map[n].length} alat</span></button>`).join('') : '<div class="empty-box good">🎉 Semua barang sudah kembali!</div>';
+  $('#rPem').innerHTML = keys.length ? keys.map(n => `<button class="it" data-act="gotoPem" data-name="${esc(n)}"><span class="av" style="width:38px;height:38px;border:0;margin:0;background:${colorOf(n)}">${esc(initials(n))}</span><span class="tx"><div class="nm" style="color:var(--vio)">${esc(n)}</div><div class="sub">Petugas ${esc(map[n][0].petugas || '-')}</div></span><span class="count" style="background:var(--vio);color:#fff">${map[n].length} alat</span></button>`).join('') : '<div class="empty-box good">🎉 Semua barang sudah kembali!</div>';
   const rus = all.filter(x => x.kondisi !== 'Baik');
   $('#rRusakCount').textContent = rus.length;
   $('#rRusak').innerHTML = rus.length ? rus.map(it => itemRow(it, { act: 'edit', after: it.catatan ? [`<span style="color:var(--bad);font-weight:700">${esc(it.catatan)}</span>`] : [] })).join('') : '<div class="empty-box good">✅ Semua alat baik!</div>';
@@ -958,7 +971,7 @@ function renderRingkas() {
 
 function renderSidePic() {
   const map = {};
-  allItems().filter(x => x.status === 'dipakai di gedung').forEach(it => { const k = it.petugas || 'Tanpa PIC'; map[k] = (map[k] || 0) + 1; });
+  allItems().filter(x => x.status === 'dipakai di gedung').forEach(it => { const k = it.petugas || 'Tanpa petugas'; map[k] = (map[k] || 0) + 1; });
   const top = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 4);
   $('#sidePic').innerHTML = top.length ? top.map(([n, c]) => `<button class="pic" data-act="gotoPic" data-name="${esc(n)}"><div class="av" style="background:${colorOf(n)}">${esc(initials(n))}</div><div style="flex:1;min-width:0"><b>${esc(n)}</b><small>${c} alat belum kembali</small></div><span class="link">Tagih →</span></button>`).join('') : '<div class="note">Semua pinjaman sudah kembali. 🎉</div>';
 }
@@ -966,6 +979,7 @@ function renderSidePic() {
 function renderDatalist() {
   const s = new Set();
   allItems().forEach(x => { [x.peminjam, x.petugas, x.penginput].forEach(n => n && s.add(n)); });
+  [...personList('av'), ...personList('petugas')].forEach(n => s.add(n));
   $('#dlNama').innerHTML = [...s].sort(sortNama).map(n => `<option value="${esc(n)}">`).join('');
 }
 
@@ -1103,12 +1117,76 @@ async function loadPhoto(it, el) {
   if (!src && it.foto && /^https?:/.test(it.foto)) src = it.foto;
   el.innerHTML = src ? `<img src="${esc(src)}" alt="Foto ${esc(it.nama)}" data-act="zoom" referrerpolicy="no-referrer">` : ph;
 }
+function photoButtons(prefix, has) {
+  const w = has ? 'Ganti' : 'Ambil';
+  return `<span class="btn sm filebtn cam">📷 ${has ? 'Foto ulang' : 'Buka kamera'}<input type="file" accept="image/*" capture="environment" id="${prefix}Cam" aria-label="${w} foto dengan kamera"></span>`
+    + `<span class="btn soft sm filebtn">🖼️ <span class="g-hp">Pilih dari galeri</span><span class="g-pc">Pilih berkas foto</span><input type="file" accept="image/*" id="${prefix}File" aria-label="Pilih foto dari galeri"></span>`;
+}
 function photoPicker(m, prefix, onPick) {
-  m.q('#' + prefix + 'File').addEventListener('change', async e => {
+  const pick = async e => {
     const f = e.target.files[0]; if (!f) return;
     try { const d = await shrinkPhoto(f); onPick(d); const p = m.q('#' + prefix + 'Prev'); p.src = d; p.hidden = false; }
     catch (err) { alertBox('Foto tidak bisa dibaca: ' + err.message); }
+    e.target.value = '';
+  };
+  ['Cam', 'File'].forEach(k => m.q('#' + prefix + k).addEventListener('change', pick));
+}
+
+/* ============================ PERSONEL (daftar nama) ============================ */
+const ROLE = { av: 'Personel AV', petugas: 'Petugas inventaris' };
+const cleanNames = a => [...new Set((Array.isArray(a) ? a : []).map(x => String(x || '').trim()).filter(Boolean))].sort(sortNama);
+const personList = role => cleanNames(S.personel[role]);
+function personField(id, role, val = '', req) {
+  const list = personList(role), label = ROLE[role];
+  if (!list.length) return fld(label, inp(id, val, 'Ketik nama', 'list="dlNama"'), req);
+  const all = val && !list.includes(val) ? cleanNames([...list, val]) : list;
+  return `<div class="fld"><span>${label}${req ? ' <em>*</em>' : ''}</span>
+    <select class="sel" id="${id}" aria-label="${label}" data-person><option value="">— Pilih nama —</option>${all.map(n => `<option value="${esc(n)}" ${n === val ? 'selected' : ''}>${esc(n)}</option>`).join('')}<option value="__LAIN__">✏️ Nama lain…</option></select>
+    <input class="inp" id="${id}Lain" placeholder="Ketik nama" autocomplete="off" list="dlNama" style="margin-top:8px" hidden></div>`;
+}
+function personVal(m, id) {
+  const v = m.q('#' + id).value;
+  return (v === '__LAIN__' ? m.q('#' + id + 'Lain').value : v).trim();
+}
+document.addEventListener('change', e => {
+  const s = e.target.closest && e.target.closest('select[data-person]'); if (!s) return;
+  const o = document.getElementById(s.id + 'Lain'); o.hidden = s.value !== '__LAIN__'; if (!o.hidden) o.focus();
+});
+function openPersonel() {
+  const list = { av: personList('av'), petugas: personList('petugas') };
+  const hist = { av: cleanNames(allItems().map(x => x.peminjam)), petugas: cleanNames(allItems().map(x => x.petugas)) };
+  const sect = r => `<div class="pgrp" data-r="${r}"><h4>${ROLE[r]} <span class="count" data-n></span></h4><div class="pnames" data-names></div>
+    <div class="row" style="margin-top:10px"><input class="inp" data-new placeholder="Tambah nama…" autocomplete="off" aria-label="Tambah ${ROLE[r]}"><button class="btn sm" data-add>Tambah</button></div><div data-hist></div></div>`;
+  const m = modal({
+    title: '👥 Daftar nama',
+    body: `<p class="note" style="margin-top:0">Nama di sini muncul sebagai pilihan saat meminjam alat. <b>Personel AV</b> = yang meminjam, <b>Petugas inventaris</b> = yang menyerahkan dan menagih.</p>${sect('av')}${sect('petugas')}${fld('Nama Saudara (yang mengubah)', inp('nBy', S.me, 'Wajib diisi', 'list="dlNama"'), 1)}`,
+    foot: '<button class="btn ghost" data-close>Batal</button><button class="btn" data-ok>Simpan daftar</button>'
   });
+  const draw = r => {
+    const g = m.q(`[data-r="${r}"]`);
+    g.querySelector('[data-n]').textContent = list[r].length + ' nama';
+    g.querySelector('[data-names]').innerHTML = list[r].map(n => `<span class="pchip">${esc(n)}<button type="button" data-rm="${esc(n)}" aria-label="Hapus ${esc(n)}">✕</button></span>`).join('') || '<span class="note" style="margin:0">Belum ada nama.</span>';
+    const rest = hist[r].filter(n => !list[r].includes(n));
+    g.querySelector('[data-hist]').innerHTML = rest.length ? `<p class="note">Pernah tercatat (ketuk untuk menambahkan):</p><div class="pnames">${rest.map(n => `<button type="button" class="pchip add" data-pick="${esc(n)}">＋ ${esc(n)}</button>`).join('')}</div>` : '';
+  };
+  const add = (r, n) => { n = n.trim().slice(0, 60); if (n && !list[r].some(x => x.toLowerCase() === n.toLowerCase())) list[r] = cleanNames([...list[r], n]); draw(r); };
+  const addTyped = r => { const i = m.q(`[data-r="${r}"] [data-new]`); add(r, i.value); i.value = ''; };
+  m.el.addEventListener('click', e => {
+    const g = e.target.closest('.pgrp'); if (!g) return; const r = g.dataset.r;
+    const rm = e.target.closest('[data-rm]'), pk = e.target.closest('[data-pick]');
+    if (rm) { list[r] = list[r].filter(x => x !== rm.dataset.rm); draw(r); }
+    else if (pk) add(r, pk.dataset.pick);
+    else if (e.target.closest('[data-add]')) addTyped(r);
+  });
+  m.el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-new]')) { e.preventDefault(); addTyped(e.target.closest('.pgrp').dataset.r); } });
+  draw('av'); draw('petugas');
+  m.q('[data-ok]').onclick = async () => {
+    const by = m.q('#nBy').value.trim(); if (!needName(by)) return;
+    ['av', 'petugas'].forEach(addTyped);
+    const data = { av: list.av, petugas: list.petugas, by, ts: '__TS__' };
+    m.close();
+    if (await commit([{ op: 'set', col: 'config', id: 'personel', data }], { who: by, verb: 'mengubah', obj: 'daftar nama personel' })) hore('Daftar nama disimpan!');
+  };
 }
 
 /* ============================ AKSI ============================ */
@@ -1126,7 +1204,7 @@ function showDetail(id) {
       <div class="banner-st" style="background:${ban[1]};color:${ban[2]}">${esc(ban[0])}</div>
       ${it.originBoxId ? `<div class="titip">🔄 <div style="flex:1">Barang titipan dari <b>${esc(boxName(it.originBoxId) || '(kotak sudah dihapus)')}</b></div><button class="btn xs warn" data-act="returnTitip" data-id="${id}">Kembalikan ke asal</button></div>` : ''}
       <div class="dgrid">
-        ${cell('Peminjam', it.peminjam)}${cell('PIC', it.petugas)}${cell('Dipakai di mana', it.lokasi)}${cell('Nomor seri', it.serial)}
+        ${cell('Personel AV', it.peminjam)}${cell('Petugas inventaris', it.petugas)}${cell('Dipakai di mana', it.lokasi)}${cell('Nomor seri', it.serial)}
         ${cell('Tgl pinjam / kembali', (it.tglPinjam || '-') + ' / ' + (it.tglKembali || '-'))}${cell('No. urut di kotak', String(no))}
         ${cell('Catatan', it.catatan, 1)}${cell('Diinput oleh', it.penginput, 1)}
       </div>
@@ -1156,10 +1234,10 @@ function openAdd(boxId) {
       `<div id="aNewWrap" hidden>${fld('Nama kotak baru', inp('aNewBox', '', 'Mis. BOX 7'), 1)}</div>` +
       fld('Nama alat', inp('aNama', '', 'Mis. Mic Wireless 5'), 1) +
       `<div class="fld2">${fld('Nomor seri (bila ada)', inp('aSerial', '', 'Opsional'))}${fld('Status', `<select class="sel" id="aSt"><option value="di kotak">📦 di kotak</option><option value="Selesai masuk kotak">✅ Selesai masuk kotak</option><option value="dipakai di gedung">⚡ dipakai di gedung</option></select>`)}</div>` +
-      `<div id="aPinjamWrap" hidden class="fld2">${fld('Nama peminjam', inp('aPem', '', '', 'list="dlNama"'), 1)}${fld('PIC (petugas)', inp('aPic', '', '', 'list="dlNama"'), 1)}</div>` +
+      `<div id="aPinjamWrap" hidden class="fld2">${personField('aPem', 'av', '', 1)}${personField('aPic', 'petugas', '', 1)}</div>` +
       fld('Catatan', inp('aCat', '', 'Opsional')) +
       fld('Nama Saudara (penginput)', inp('aBy', '', 'Wajib diisi', 'list="dlNama"'), 1) +
-      fld('Foto (opsional)', `<div class="photo-row"><span class="btn soft sm filebtn">📷 Pilih / ambil foto<input type="file" accept="image/*" id="aFile"></span></div><img id="aPrev" class="prev" hidden alt="">`),
+      `<div class="fld"><span>Foto (opsional)</span><div class="photo-row">${photoButtons('a', false)}</div><img id="aPrev" class="prev" hidden alt=""></div>`,
     foot: '<button class="btn ghost" data-close>Batal</button><button class="btn" data-ok>Simpan alat</button>',
     onMount: m => {
       const sync = () => { m.q('#aNewWrap').hidden = m.q('#aBox').value !== '__NEW__'; m.q('#aPinjamWrap').hidden = m.q('#aSt').value !== 'dipakai di gedung'; };
@@ -1178,8 +1256,8 @@ function openAdd(boxId) {
       if (ex) boxId = ex.id;
       else { boxId = newId(); ops.push({ op: 'set', col: 'boxes', id: boxId, data: { name: bName, order: Date.now(), status: 'Tidak Dibawa', updater: '', updatedStr: '', history: '', sheetId: 0, deleted: false } }); }
     }
-    const pem = m.q('#aPem').value.trim(), pic = m.q('#aPic').value.trim();
-    if (st === 'dipakai di gedung' && (!pem || !pic)) return alertBox('Nama peminjam dan PIC wajib diisi untuk alat yang dipakai.');
+    const pem = personVal(m, 'aPem'), pic = personVal(m, 'aPic');
+    if (st === 'dipakai di gedung' && (!pem || !pic)) return alertBox('Personel AV dan petugas inventaris wajib diisi untuk alat yang dipakai.');
     const id = newId(), dip = st === 'dipakai di gedung';
     ops.push({ op: 'set', col: 'items', id, data: itemDoc({ boxId, nama, serial: m.q('#aSerial').value.trim(), status: st, catatan: m.q('#aCat').value.trim(), penginput: by,
       peminjam: dip ? pem : '', petugas: dip ? pic : '', tglPinjam: dip ? today() : '', tglKembali: st === 'Selesai masuk kotak' ? today() : '', photoV: photo ? Date.now() : 0 }) });
@@ -1194,15 +1272,15 @@ function openPinjam(id) {
   const m = modal({
     title: '⚡ Pinjam alat',
     body: `<div class="note" style="margin-top:0"><b style="color:var(--ink);font-size:15px">${esc(it.nama)}</b><br>Kotak: ${esc(boxName(it.boxId))}</div>` +
-      fld('Nama peminjam', inp('pPem', it.peminjam, 'Nama peminjam', 'list="dlNama"'), 1) +
-      fld('PIC (Nama Saudara petugas)', inp('pPic', '', 'Nama Saudara', 'list="dlNama"'), 1) +
+      personField('pPem', 'av', it.peminjam, 1) +
+      personField('pPic', 'petugas', '', 1) +
       fld('Dipakai di mana', inp('pLok', it.lokasi, 'Opsional, mis. Panggung utama')) +
       fld('Catatan', inp('pCat', it.catatan, 'Opsional')),
     foot: '<button class="btn ghost" data-close>Batal</button><button class="btn" data-ok>Simpan pinjaman</button>'
   });
   m.q('[data-ok]').onclick = async () => {
-    const pem = m.q('#pPem').value.trim(), pic = m.q('#pPic').value.trim(), cat = m.q('#pCat').value.trim();
-    if (!pem || !pic) return alertBox('Nama peminjam dan PIC wajib diisi.');
+    const pem = personVal(m, 'pPem'), pic = personVal(m, 'pPic'), cat = m.q('#pCat').value.trim();
+    if (!pem || !pic) return alertBox('Personel AV dan petugas inventaris wajib diisi.');
     m.close();
     const ok = await commit([{ op: 'update', col: 'items', id, data: { status: 'dipakai di gedung', peminjam: pem, petugas: pic, lokasi: m.q('#pLok').value.trim(), catatan: cat, kondisi: kondisiOf('dipakai di gedung', cat), tglPinjam: today(), tglKembali: '' } }],
       { who: pic, verb: 'meminjamkan', obj: it.nama, extra: 'ke ' + pem });
@@ -1228,11 +1306,11 @@ function openEdit(id) {
       `<div class="fld2">${fld('Nomor seri', inp('eSerial', it.serial, 'Opsional'))}${fld('Kotak', `<select class="sel" id="eBox">${boxOptions(it.boxId)}</select>`)}</div>` +
       `<div id="eTitWrap" hidden><label class="chk"><input type="checkbox" id="eTit" checked><span>Catat sebagai <b>titipan</b> (barang tetap milik kotak <b>${esc(boxName(it.originBoxId) || boxName(it.boxId))}</b> dan bisa dipulangkan nanti). Hapus centang bila pindah permanen.</span></label></div>` +
       fld('Status', `<select class="sel" id="eSt"><option value="di kotak">📦 di kotak</option><option value="dipakai di gedung">⚡ dipakai di gedung</option><option value="Selesai masuk kotak">✅ Selesai masuk kotak</option></select>`) +
-      `<div class="fld2">${fld('Peminjam', inp('ePem', it.peminjam, '-', 'list="dlNama"'))}${fld('PIC', inp('ePic', it.petugas, '-', 'list="dlNama"'))}</div>` +
+      `<div class="fld2">${personField('ePem', 'av', it.peminjam)}${personField('ePic', 'petugas', it.petugas)}</div>` +
       fld('Dipakai di mana', inp('eLok', it.lokasi, 'Opsional')) +
       `<label class="fld"><span>Catatan <button type="button" class="bd r" data-tag="RUSAK" style="margin-left:6px">⚠️ Rusak</button> <button type="button" class="bd r" data-tag="HILANG">❌ Hilang</button></span>${inp('eCat', it.catatan, 'Catatan…')}</label>` +
       fld('Nama Saudara (yang mengubah)', inp('eBy', '', 'Wajib diisi', 'list="dlNama"'), 1) +
-      `<label class="fld"><span>Foto</span><div class="photo-row">${hasPhoto ? '<span class="note" id="eFotoNote" style="margin:0">Foto saat ini tersimpan.</span><button type="button" class="btn xs ghost" id="eDelFoto">Hapus foto</button>' : ''}<span class="btn soft sm filebtn">📷 ${hasPhoto ? 'Ganti' : 'Tambah'} foto<input type="file" accept="image/*" id="eFile"></span></div><img id="ePrev" class="prev" hidden alt=""></label>`,
+      `<div class="fld"><span>Foto</span><div class="photo-row">${hasPhoto ? '<span class="note" id="eFotoNote" style="margin:0">Foto saat ini tersimpan.</span><button type="button" class="btn xs ghost" id="eDelFoto">Hapus foto</button>' : ''}${photoButtons('e', hasPhoto)}</div><img id="ePrev" class="prev" hidden alt=""></div>`,
     foot: '<button class="btn ghost" data-del style="color:var(--bad);flex:0 0 auto">🗑️ Hapus</button><button class="btn ghost" data-close>Batal</button><button class="btn" data-ok>Simpan</button>',
     onMount: m => {
       m.q('#eSt').value = it.status;
@@ -1247,7 +1325,7 @@ function openEdit(id) {
     const nama = m.q('#eNama').value.trim(), by = m.q('#eBy').value.trim();
     if (!nama || !by) return alertBox('Nama alat dan Nama Saudara wajib diisi.');
     const st = m.q('#eSt').value, cat = m.q('#eCat').value.trim(), nb = m.q('#eBox').value;
-    const d = { nama, serial: m.q('#eSerial').value.trim(), status: st, peminjam: m.q('#ePem').value.trim(), petugas: m.q('#ePic').value.trim(), lokasi: m.q('#eLok').value.trim(), catatan: cat, kondisi: kondisiOf(st, cat), penginput: by };
+    const d = { nama, serial: m.q('#eSerial').value.trim(), status: st, peminjam: personVal(m, 'ePem'), petugas: personVal(m, 'ePic'), lokasi: m.q('#eLok').value.trim(), catatan: cat, kondisi: kondisiOf(st, cat), penginput: by };
     if (st !== it.status) { if (st === 'dipakai di gedung') { d.tglPinjam = today(); d.tglKembali = ''; } else if (st === 'Selesai masuk kotak') d.tglKembali = today(); }
     if (nb !== it.boxId) {
       d.boxId = nb; d.order = Date.now();
@@ -1397,6 +1475,7 @@ const ACT = {
   wa: (d, el) => copyWa(d.text, el), zoom: (d, el) => zoom(el.src),
   resetDemo: async () => { if (await confirmBox('Kembalikan semua data contoh seperti semula?')) API.reset(); },
   help: () => openHelp(), statusInfo: () => openStatusInfo(), heroPause: (d, el) => { const v = $('#hero video'); if (!v) return; if (v.paused) { v.play(); el.textContent = '❚❚'; el.setAttribute('aria-label', 'Jeda animasi'); } else { v.pause(); el.textContent = '▶'; el.setAttribute('aria-label', 'Putar animasi'); } },
+  personel: () => openPersonel(),
   setMe: async () => { const n = await promptBox('Nama Saudara (tampil ke rekan sebagai sedang online). Formulir tetap meminta nama setiap kali.', S.me, '👋 Nama Saudara', 'Simpan'); if (n === null) return; S.me = n; lsSet('av2_nama_online', n); greet(); API.updatePresence(); }
 };
 document.addEventListener('click', e => {
@@ -1448,7 +1527,7 @@ const POSTER = ['1', '2', '3'].includes(QS.get('poster')) ? QS.get('poster') : '
 })();
 const STATUS_INFO = [
   ['k', 'Di kotak', 'Alat ada di dalam kotaknya dan belum dipakai.'],
-  ['d', 'Dipakai di gedung', 'Alat sedang dipinjam atau dipasang di gedung. Peminjam dan petugas (PIC) tercatat, jadi bisa ditagih.'],
+  ['d', 'Dipakai di gedung', 'Alat sedang dipinjam atau dipasang di gedung. Personel AV (peminjam) dan petugas inventaris tercatat, jadi bisa ditagih.'],
   ['s', 'Sudah kembali', 'Alat sudah dikembalikan ke kotak setelah dipakai (status "Selesai masuk kotak"). Saat kotak ditandai "Tiba di Gudang", semuanya kembali menjadi "Di kotak".'],
   ['r', 'Rusak / hilang', 'Kondisi alat perlu diperiksa. Statusnya tetap ikut kotak, tetapi ditandai merah.'],
   ['t', 'Titipan', 'Alat sedang dititipkan di kotak lain. Kotak asalnya tetap tercatat, dan ada tombol "Ke asal" untuk memulangkannya.']
@@ -1459,7 +1538,7 @@ function openStatusInfo() {
 }
 const GUIDE = [
   ['cari', 'Cari alat', 'Ketik nama alat, peminjam, atau nomor seri di kolom pencarian. Salah ketik sedikit tetap ketemu. Ketuk alat untuk melihat foto dan detailnya.'],
-  ['tagih', 'Pinjam & kembalikan', 'Di detail alat, tekan <b>Pinjam</b> lalu isi nama peminjam dan petugas (PIC). Saat alat kembali, tekan <b>Masuk kotak</b>. Setiap formulir meminta nama Saudara supaya tercatat siapa yang mengubah.'],
+  ['tagih', 'Pinjam & kembalikan', 'Di detail alat, tekan <b>Pinjam</b> lalu pilih personel AV dan petugas inventaris. Daftar namanya diatur di menu <b>Tagih</b> → <b>Atur daftar nama</b>. Saat alat kembali, tekan <b>Masuk kotak</b>. Setiap formulir meminta nama Saudara supaya tercatat siapa yang mengubah.'],
   ['kotak', 'Kotak & angkut', 'Menu <b>Kotak</b> menunjukkan isi tiap kotak dan posisinya: Gudang → Gedung → Gudang. Tekan <b>Lanjut</b> untuk memajukan statusnya. "Tiba di Gudang" mengembalikan semua alat di kotak itu ke status "Di kotak".'],
   ['add', 'Tambah & ubah', 'Tombol <b>Tambah</b> untuk alat baru (bisa dengan foto). Semua perubahan langsung terlihat oleh semua orang dan tersimpan ke Google Sheet.']
 ];
@@ -1507,6 +1586,7 @@ function refreshOpenDetailSoft() {
       renderConn();
     }
   );
+  API.listenPersonel(p => { S.personel = { av: p.av || [], petugas: p.petugas || [] }; queueRender(); });
   API.presence(S.me);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
