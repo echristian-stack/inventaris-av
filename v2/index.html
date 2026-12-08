@@ -472,6 +472,105 @@ html.lite .card,html.lite .search,html.lite .rail,html.lite .bnav,html.lite .seg
   .hello .me{min-height:44px}
   .it .btn{flex:none}
 }
+
+/* ---- R4 · Kotak gaya map: tab terpilih menyatu dengan panel, isi di dalam baki ---- */
+.kgrid{--kp:rgba(255,255,255,.9);--kr:16px;gap:0;grid-template-columns:250px minmax(0,1fr)}
+.klist{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:30px 0 30px 0;display:flex;flex-direction:column;gap:2px;scrollbar-width:none}
+.klist::-webkit-scrollbar{display:none}
+.klh{padding:0 14px 8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.kl{border-radius:var(--kr) 0 0 var(--kr);padding:11px 14px;color:#46536F;position:relative}
+.kl:hover{background:rgba(255,255,255,.45)}
+.kl.on{background:var(--kp);color:var(--ink);font-weight:800;box-shadow:-10px 8px 20px -18px rgba(30,60,130,.5)}
+.kl.on:before,.kl.on:after{content:'';position:absolute;right:0;width:var(--kr);height:var(--kr);pointer-events:none}
+.kl.on:before{top:calc(var(--kr)*-1);background:radial-gradient(circle at 0 0,transparent calc(var(--kr) - .5px),var(--kp) var(--kr))}
+.kl.on:after{bottom:calc(var(--kr)*-1);background:radial-gradient(circle at 0 100%,transparent calc(var(--kr) - .5px),var(--kp) var(--kr))}
+.kl.on small{opacity:1;color:var(--p);font-weight:800}
+.ktabs{display:none}
+.kmap{background:var(--kp);border-radius:28px;padding:24px;box-shadow:0 24px 50px -30px rgba(30,60,130,.45);min-height:calc(100% - 0px)}
+.khead2{position:relative}
+.khead2 h3{font-size:24px;font-weight:800;letter-spacing:-.01em;word-break:break-word}
+.khead2 .meta{font-size:12px;color:var(--mute);font-weight:600;margin-top:4px}
+.ktray{margin-top:22px;padding:16px;border-radius:22px;background:rgba(226,233,246,.75);box-shadow:inset 0 2px 6px rgba(30,60,130,.12),inset 0 0 0 1px rgba(150,170,205,.25)}
+.ktray-h{display:flex;align-items:center;gap:10px;margin:0 2px 12px}
+.ktray-h img{width:30px;height:30px;object-fit:contain}
+.ktray-h b{font-size:16px;font-weight:800;flex:0 1 auto;min-width:0;word-break:break-word}
+.ktray-h .count{background:#fff;white-space:nowrap;flex:none}
+.ktray .it{background:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 14px -12px rgba(30,60,130,.5)}
+.ktray .empty-box{background:rgba(255,255,255,.7)}
+@media (max-width:820px){
+  .kgrid{grid-template-columns:minmax(0,1fr)}
+  .klist{display:none}
+  .ktabs{display:flex;align-items:flex-end;gap:8px}
+  .ktab{position:relative;display:flex;align-items:center;gap:8px;min-width:0;flex:0 1 auto;max-width:calc(100% - 130px);padding:12px 14px 12px 12px;background:var(--kp);border-radius:20px 20px 0 0;cursor:pointer}
+  .ktab:after{content:'';position:absolute;right:calc(var(--kr)*-1);bottom:0;width:var(--kr);height:var(--kr);background:radial-gradient(circle at 100% 0,transparent calc(var(--kr) - .5px),var(--kp) var(--kr));pointer-events:none}
+  .ktab .sti{width:28px;height:28px}
+  .ktn{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .kchg{flex:none;font-size:12px;font-weight:800;color:var(--p);background:rgba(61,123,247,.1);padding:4px 9px;border-radius:99px}
+  .ktab select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+  .kpos{margin-left:auto;font-size:12px;font-weight:800;color:var(--mute);padding-bottom:12px}
+  .knav{width:40px;height:40px;margin-bottom:6px;border-radius:50%;background:rgba(255,255,255,.65);border:1px solid var(--gline);font-size:22px;font-weight:700;color:var(--ink);display:grid;place-items:center;flex:none}
+  .kmap{border-radius:0 24px 24px 24px;padding:18px 16px}
+  .khead2 h3{font-size:20px}
+  .khead2 .sti.xl{width:56px;height:56px}
+  .ktray{margin:18px -6px 0;padding:12px 10px}
+}
+
+/* ---- R4 · tombol alat berjajar horizontal di semua ukuran layar ---- */
+.it:has(> .acts){flex-wrap:wrap;row-gap:12px}
+.it:has(> .acts) > .tx{flex:1 1 260px}
+.it .acts{flex-direction:row;flex-wrap:wrap;gap:8px;flex:1 1 300px;max-width:440px;margin-left:auto}
+.it .acts .btn{flex:1 1 84px;min-width:0;white-space:nowrap;min-height:44px}
+.it .acts .btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.8)}
+@media (max-width:640px){.it .acts{max-width:none;flex-basis:100%}.it .acts .btn{padding-left:8px;padding-right:8px}}
+
+/* ---- R4 · timeline status dengan penunjuk ---- */
+.trkx{margin:18px 4px 6px;position:relative}
+.trkx-ends{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 -4px 10px}
+.trkx-road{position:relative;height:64px;margin:0 22px}
+.trkx-rail{position:absolute;left:0;right:0;top:50%;height:10px;margin-top:-5px;border-radius:99px;background:rgba(150,170,205,.22);box-shadow:inset 0 1px 2px rgba(30,60,130,.12)}
+.trkx-rail b{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:99px}
+.trkx-rail i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2px solid rgba(150,170,205,.55)}
+.trkx-rail i.done{border-color:#fff;background:var(--dc)}
+.trkx-rail i.cur{opacity:0}
+.trkx-pin{position:absolute;left:var(--p);top:50%;width:60px;height:60px;margin:-34px 0 0 -30px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px var(--c),0 14px 22px -10px rgba(20,40,90,.45);z-index:2}
+.trkx-pin .sti{width:46px;height:46px}
+.trkx-pin em{position:absolute;left:50%;bottom:-13px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top:10px solid var(--c)}
+.trkx-tip{position:relative;margin:14px 22px 0;height:52px}
+.trkx-tip span{position:absolute;left:var(--p);transform:translateX(calc(var(--p) * -1));white-space:nowrap;padding:8px 14px;border-radius:14px;background:var(--c);color:#fff;font-size:14px;font-weight:800;box-shadow:0 10px 20px -12px var(--c);line-height:1.2}
+.trkx-tip small{display:block;font-size:10.5px;font-weight:700;opacity:.85;letter-spacing:.03em}
+.trkx-tip span:before{content:'';position:absolute;top:-7px;left:var(--p);margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom:7px solid var(--c)}
+.trkx.slide .trkx-pin{animation:pinIn .7s cubic-bezier(.2,.8,.2,1)}
+.trkx.slide .trkx-rail b{animation:fillIn .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pinIn{from{left:0;transform:scale(.85)}}
+@keyframes fillIn{from{width:0}}
+@media (max-width:820px){
+  .trkx-road{margin:0 18px;height:56px}
+  .trkx-pin{width:50px;height:50px;margin:-29px 0 0 -25px}
+  .trkx-pin .sti{width:38px;height:38px}
+  .trkx-tip{margin:12px 18px 0}
+  .trkx-tip span{font-size:13px;padding:7px 12px}
+}
+
+/* ---- R4 · panel kotak kaca (blur) + tombol jelas ---- */
+.kgrid{--kp:rgba(255,255,255,.46);--kblur:blur(24px) saturate(180%)}
+.kmap,.kl.on,.ktab{-webkit-backdrop-filter:var(--kblur);backdrop-filter:var(--kblur)}
+.kmap{border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24px 50px -30px rgba(30,60,130,.45)}
+.kl.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.kl.on:before,.kl.on:after,.ktab:after{background:var(--kp)!important;-webkit-backdrop-filter:var(--kblur);backdrop-filter:var(--kblur)}
+.kl.on:before{-webkit-mask:radial-gradient(circle at 0 0,transparent calc(var(--kr) - .5px),#000 var(--kr));mask:radial-gradient(circle at 0 0,transparent calc(var(--kr) - .5px),#000 var(--kr))}
+.kl.on:after{-webkit-mask:radial-gradient(circle at 0 100%,transparent calc(var(--kr) - .5px),#000 var(--kr));mask:radial-gradient(circle at 0 100%,transparent calc(var(--kr) - .5px),#000 var(--kr))}
+.ktab:after{-webkit-mask:radial-gradient(circle at 100% 0,transparent calc(var(--kr) - .5px),#000 var(--kr));mask:radial-gradient(circle at 100% 0,transparent calc(var(--kr) - .5px),#000 var(--kr))}
+.kmap .btn.ghost{background:#fff;border:1px solid rgba(150,170,205,.5);box-shadow:0 6px 14px -10px rgba(30,60,130,.55)}
+.kmap .btn.soft{background:rgba(61,123,247,.16);border:1px solid rgba(61,123,247,.25)}
+.kmap .hist summary{color:var(--p)}
+.ktray{background:rgba(214,224,242,.55);box-shadow:inset 0 2px 8px rgba(30,60,130,.14),inset 0 0 0 1px rgba(255,255,255,.55)}
+.trkx-rail{background:rgba(255,255,255,.6)}
+html.lite .kmap,html.lite .kl.on,html.lite .ktab{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.lite .kgrid{--kp:rgba(255,255,255,.9)}
+
+/* ---- R4 · panah gelembung status tetap menyatu di ujung kiri/kanan ---- */
+.trkx-tip span{transform:translateX(calc(-1 * clamp(24px, var(--p), calc(100% - 24px))))}
+.trkx-tip span:before{left:clamp(24px, var(--p), calc(100% - 24px));top:-8px;margin-left:-8px;border-width:0 8px 9px;border-style:solid;border-color:transparent transparent var(--c)}
 </style>
 </head>
 <body>
@@ -544,13 +643,10 @@ html.lite .card,html.lite .search,html.lite .rail,html.lite .bnav,html.lite .seg
     <!-- KOTAK -->
     <section data-view="kotak" hidden>
       <div class="sec-h first" style="margin-top:0"><h2 class="dup">Kotak &amp; status angkut</h2><span class="sp"></span><button class="btn sm soft" data-act="addBox">＋ Kotak baru</button></div>
-      <p class="lead">Pilih kotak, lalu ubah status angkutnya (Gudang → Gedung → Gudang). Di bawahnya ada isi kotak beserta tombol Pinjam, Edit, dan Pindahkan.</p>
+      <p class="lead">Pilih kotak di daftar. Kotak yang dipilih terbuka seperti map: di atas nama dan status angkutnya, di bawahnya isi kotak itu.</p>
       <div class="kgrid">
-        <div class="card klist" id="klist"></div>
-        <div style="min-width:0">
-          <select class="sel ksel" id="ksel"></select>
-          <div id="kdetail"></div>
-        </div>
+        <div class="klist" id="klist"></div>
+        <div style="min-width:0" id="kdetail"></div>
       </div>
     </section>
 
@@ -929,41 +1025,60 @@ function renderCari() {
   $('#cariList').innerHTML = pool.length ? pool.slice(0, 80).map(it => itemRow(it)).join('') + (pool.length > 80 ? `<div class="note" style="text-align:center">Menampilkan 80 dari ${pool.length}. Persempit pencarian.</div>` : '') : '<div class="empty-box">Alat tidak ditemukan.</div>';
 }
 
+/* timeline status angkut: ikon status berdiri di posisinya, keterangan di bawahnya */
+function statusTrack(st, idx, boxId) {
+  const n = STEPS.length - 1, p = Math.round(idx / n * 1000) / 10;
+  const slide = S._trkBox !== boxId; S._trkBox = boxId;
+  const dots = STEPS.map((s, i) => `<i class="${i < idx ? 'done' : i === idx ? 'cur' : ''}" style="left:${i / n * 100}%;--dc:${s.col}" title="${esc(s.label)}"></i>`).join('');
+  return `<div class="trkx ${slide ? 'slide' : ''}" style="--p:${p}%;--c:${st.col}" role="img" aria-label="Status angkut: ${esc(st.label)}, langkah ${idx + 1} dari ${n + 1}">
+    <div class="trkx-ends"><span>Gudang</span><span>Gedung</span><span>Gudang</span></div>
+    <div class="trkx-road"><div class="trkx-rail"><b style="background:${stGrad()};background-size:${p ? 10000 / p : 100}% 100%"></b>${dots}</div>
+      <div class="trkx-pin">${stImg(st)}<em></em></div></div>
+    <div class="trkx-tip"><span><small>Langkah ${idx + 1} dari ${n + 1}</small>${esc(st.label)}</span></div>
+  </div>`;
+}
 function renderKotak() {
   const boxes = boxList();
   if (!S.curBox || !S.boxes[S.curBox] || S.boxes[S.curBox].deleted) S.curBox = boxes[0] ? boxes[0].id : null;
-  $('#klist').innerHTML = boxes.map(b => `<button class="kl ${b.id === S.curBox ? 'on' : ''}" data-act="pickBox" data-id="${b.id}">${stImg(stepOf(b.status))}<span>${esc(b.name)}</span><small>${itemsOf(b.id).length}</small></button>`).join('');
-  $('#ksel').innerHTML = boxes.map(b => `<option value="${b.id}">${stepOf(b.status).icon} ${esc(b.name)} (${esc(stepOf(b.status).key)})</option>`).join('');
-  if (S.curBox) $('#ksel').value = S.curBox;
+  $('#klist').innerHTML = `<div class="klh">Semua kotak · ${boxes.length}</div>` + boxes.map(b => `<button class="kl ${b.id === S.curBox ? 'on' : ''}" data-act="pickBox" data-id="${b.id}" title="${esc(stepOf(b.status).label)}">${stImg(stepOf(b.status))}<span>${esc(b.name)}</span><small>${itemsOf(b.id).length}</small></button>`).join('');
   const el = $('#kdetail');
   if (!S.curBox) { el.innerHTML = '<div class="empty-box">Belum ada kotak.</div>'; return; }
   const b = { id: S.curBox, ...S.boxes[S.curBox] }, st = stepOf(b.status), idx = STEPS.indexOf(st), next = STEPS[idx + 1];
-  const its = itemsOf(b.id);
+  const its = itemsOf(b.id), pos = boxes.findIndex(x => x.id === b.id) + 1;
   const hist = String(b.history || '').split(' ➔ ').filter(Boolean);
-  el.innerHTML = `<div class="card khead">
-      <div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h3>${esc(b.name)}</h3><div class="meta">${its.length} alat · diubah oleh ${esc(b.updater || '-')} · ${esc(b.updatedStr || '-')}</div></div>
-      ${stImg(st, 'sti xl')}</div>
-      <span class="tstat" style="background:color-mix(in srgb,${st.col} 14%,#fff);color:${st.col}">${stImg(st)} ${esc(st.label)}</span>
-      <div class="steps">${STEPS.map((s, i) => `<i class="${i <= idx ? 'on' : ''}" style="--c:${s.col}" title="${esc(s.label)}"></i>`).join('')}</div>
-      <div class="kbtns">
-        ${next ? `<button class="btn" data-act="transport" data-id="${b.id}" data-next="${esc(next.key)}">Lanjut: ${stImg(next)} ${esc(next.key)}</button>` : ''}
-        <button class="btn ghost sm" data-act="transport" data-id="${b.id}">Pilih status…</button>
-        <button class="btn soft sm" data-act="add" data-box="${b.id}">＋ Alat ke kotak ini</button>
-        <button class="btn ghost sm" data-act="renameBox" data-id="${b.id}">✏️ Ganti nama</button>
-        <button class="btn ghost sm" data-act="delBox" data-id="${b.id}" style="color:var(--bad)">🗑️ Hapus kotak</button>
-      </div>
-      ${hist.length ? `<details class="hist"><summary>Riwayat angkut (${hist.length})</summary><ol>${hist.map(h => `<li>${esc(h)}</li>`).join('')}</ol></details>` : ''}
+  const opts = boxes.map(x => `<option value="${x.id}" ${x.id === b.id ? 'selected' : ''}>${stepOf(x.status).icon} ${esc(x.name)} · ${itemsOf(x.id).length} alat</option>`).join('');
+  el.innerHTML = `<div class="ktabs">
+      <label class="ktab">${stImg(st)}<span class="ktn">${esc(b.name)}</span><span class="kchg">Ganti ▾</span><select id="ksel" aria-label="Ganti kotak">${opts}</select></label>
+      <span class="kpos">${pos}/${boxes.length}</span>
+      <button class="knav" data-act="boxStep" data-d="-1" aria-label="Kotak sebelumnya">‹</button><button class="knav" data-act="boxStep" data-d="1" aria-label="Kotak berikutnya">›</button>
     </div>
-    <div class="sec-h"><h2>Isi kotak</h2><span class="count">${its.length} alat</span></div>
-    <div class="list">${its.length ? its.map((it, i) => itemRow(it, {
-      box: false, num: String(i + 1),
-      acts: `<button class="btn xs" data-act="edit" data-id="${it.id}">Edit</button>` +
-        (it.status === 'dipakai di gedung' ? `<button class="btn xs ok" data-act="quickReturn" data-id="${it.id}">Masuk kotak</button>` : `<button class="btn xs soft" data-act="pinjam" data-id="${it.id}">Pinjam</button>`) +
-        `<button class="btn xs ghost" data-act="move" data-id="${it.id}">Pindahkan</button>` +
-        (it.originBoxId ? `<button class="btn xs warn" data-act="returnTitip" data-id="${it.id}">Ke asal</button>` : '')
-    })).join('') : '<div class="empty-box">Kotak kosong.</div>'}</div>`;
+    <div class="kmap">
+      <div class="khead2">
+        <div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h3>${esc(b.name)}</h3><div class="meta">${its.length} alat · diubah oleh ${esc(b.updater || '-')} · ${esc(b.updatedStr || '-')}</div></div>${stImg(st, 'sti xl')}</div>
+        ${statusTrack(st, idx, b.id)}
+        <div class="kbtns">
+          ${next ? `<button class="btn" data-act="transport" data-id="${b.id}" data-next="${esc(next.key)}">Lanjut: ${stImg(next)} ${esc(next.key)}</button>` : ''}
+          <button class="btn ghost sm" data-act="transport" data-id="${b.id}">Pilih status…</button>
+          <button class="btn soft sm" data-act="add" data-box="${b.id}">＋ Alat ke kotak ini</button>
+          <button class="btn ghost sm" data-act="renameBox" data-id="${b.id}">✏️ Ganti nama</button>
+          <button class="btn ghost sm" data-act="delBox" data-id="${b.id}" style="color:var(--bad)">🗑️ Hapus kotak</button>
+        </div>
+        ${hist.length ? `<details class="hist"><summary>Riwayat angkut (${hist.length})</summary><ol>${hist.map(h => `<li>${esc(h)}</li>`).join('')}</ol></details>` : ''}
+      </div>
+      <div class="ktray">
+        <div class="ktray-h"><img src="assets/icons/case.webp" alt=""><b>Isi ${esc(b.name)}</b><span class="count">${its.length} alat</span></div>
+        <div class="list">${its.length ? its.map((it, i) => itemRow(it, {
+        box: false, num: String(i + 1),
+        acts: `<button class="btn xs" data-act="edit" data-id="${it.id}">Edit</button>` +
+          (it.status === 'dipakai di gedung' ? `<button class="btn xs ok" data-act="quickReturn" data-id="${it.id}">Masuk kotak</button>` : `<button class="btn xs soft" data-act="pinjam" data-id="${it.id}">Pinjam</button>`) +
+          `<button class="btn xs ghost" data-act="move" data-id="${it.id}">Pindahkan</button>` +
+          (it.originBoxId ? `<button class="btn xs warn" data-act="returnTitip" data-id="${it.id}">Ke asal</button>` : '')
+      })).join('') : '<div class="empty-box">Kotak ini masih kosong. Tekan “＋ Alat ke kotak ini”.</div>'}</div>
+      </div>
+    </div>`;
+  const on = $('#klist .kl.on'), l = $('#klist');
+  if (on && innerWidth > 820) { const r = on.getBoundingClientRect(), lr = l.getBoundingClientRect(); if (lr.height && (r.top < lr.top || r.bottom > lr.bottom)) l.scrollTop += r.top - lr.top - lr.height / 2 + r.height / 2; }
 }
-
 function waText(nama, items) {
   return nama + '\n\n' + items.map((x, i) => (i + 1) + '. ' + x.nama + (x.serial ? ' - No. Seri ' + x.serial : '') + (x.petugas ? ' (kembalikan ke ' + x.petugas + ')' : '')).join('\n');
 }
@@ -1538,6 +1653,7 @@ const ACT = {
   edit: d => openEdit(d.id), move: d => openMove(d.id, !!d.titip), returnTitip: d => returnTitip(d.id),
   transport: d => openTransport(d.id, d.next), addBox, renameBox: d => renameBox(d.id), delBox: d => delBox(d.id),
   openBox: d => { S.curBox = d.id; renderKotak(); go('kotak'); }, pickBox: d => { S.curBox = d.id; renderKotak(); },
+  boxStep: d => { const bl = boxList(); if (!bl.length) return; const i = bl.findIndex(x => x.id === S.curBox); S.curBox = bl[(i + +d.d + bl.length) % bl.length].id; renderKotak(); },
   filter: d => { S.fSt = d.st; S.fBox = 'ALL'; $('#fSt').value = d.st; renderFilters(); renderCari(); go('cari'); },
   gotoPem: d => { S.sub = 'peminjam'; S.pem = d.name; renderTagih(); go('tagih'); },
   gotoPic: d => { S.sub = 'pic'; S.pic = d.name; renderTagih(); go('tagih'); },
