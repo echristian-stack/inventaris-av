@@ -420,6 +420,58 @@ html.lite .card,html.lite .search,html.lite .rail,html.lite .bnav,html.lite .seg
 .pchip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:99px;background:#fff;font-size:13px;font-weight:700;border:1px solid var(--line)}
 .pchip button{width:26px;height:26px;border-radius:50%;color:var(--bad);font-weight:800}
 .pchip.add{padding:7px 12px;color:var(--p);border-style:dashed}
+
+/* ---- R3 · ikon & warna status angkut ---- */
+.sti{width:22px;height:22px;flex:none;object-fit:contain;display:inline-block;vertical-align:middle}
+.sti.lg{width:34px;height:34px}
+.sti.xl{width:72px;height:72px;filter:drop-shadow(0 10px 14px rgba(40,70,128,.18))}
+.st-line .sti{width:26px;height:26px}
+.sbd{display:inline-flex;align-items:center;gap:5px;padding-left:4px}
+.sbd .sti{width:18px;height:18px}
+.tstat{padding:6px 16px 6px 6px}.tstat .sti{width:30px;height:30px}
+.steps{gap:5px}.steps i{height:8px}
+.steps i.on{background:var(--c)}
+.opt{min-height:56px}
+.opt.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.kbtns .btn .sti{width:24px;height:24px}
+
+@media (max-width:640px){
+  .it:has(> .acts){flex-wrap:wrap}
+  .it:has(> .acts) > .tx{flex:1 1 100%}
+  .it:has(> .acts) .ic{display:grid}
+  .it .acts{flex-direction:row;flex-wrap:wrap;width:100%;gap:8px}
+  .it .acts .btn{flex:1 1 0;min-width:0}
+}
+.mehint{display:block;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--mute)}
+/* ---- R3 · tombol ramah jari (target sentuh minimal 44px) ---- */
+.btn{min-height:46px}
+.btn.sm{min-height:44px;padding:10px 16px;font-size:13px}
+.btn.xs{min-height:40px;padding:9px 14px;font-size:12.5px}
+.md-x,.helpb{width:44px;height:44px}
+.infob{min-height:36px;padding:8px 14px;font-size:12px}
+.chip{min-height:40px;padding:10px 16px;font-size:12.5px}
+.seg button{min-height:44px}
+.kl{min-height:48px}
+.pchip{min-height:44px;padding:4px 4px 4px 14px}
+.pchip button{width:36px;height:36px;font-size:14px}
+.pchip.lock button{color:var(--mute)}
+.pchip small{font-size:11px;font-weight:800;color:var(--mute);background:var(--chip);padding:3px 8px;border-radius:99px}
+.pchip.add{min-height:40px;padding:8px 14px}
+.hist summary{padding:10px 0;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary:before{content:'';width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+.hist[open] summary:before{transform:rotate(90deg)}
+.hello .me{display:inline-flex;align-items:center;min-height:32px}
+.sel,.inp{min-height:48px;font-size:16px}
+.kbtns{gap:10px}
+@media (max-width:820px){.top .hello{flex:1 1 0}.hello h1{white-space:normal;font-size:22px;line-height:1.15}.top .avs{flex:none}.md-x,.helpb{width:44px;height:44px}}
+@media (pointer:coarse){
+  .btn.xs{min-height:44px;padding:10px 16px;font-size:13px}
+  .infob{min-height:44px}
+  .chip{min-height:44px}
+  .hello .me{min-height:44px}
+  .it .btn{flex:none}
+}
 </style>
 </head>
 <body>
@@ -593,15 +645,19 @@ function levenshtein(a, b) {
 }
 
 const STEPS = [
-  { key: 'Tidak Dibawa', icon: '🏠', label: 'Tidak Dibawa (Gudang)', pos: 0, bg: '#E8ECF4', fg: '#4A5675' },
-  { key: 'Siap ke Gedung', icon: '🚚', label: 'Siap ke Gedung', pos: .12, bg: '#E7EEFF', fg: '#2F5FCC' },
-  { key: 'Diangkut ke Gedung', icon: '🛣️', label: 'Diangkut ke Gedung', pos: .3, bg: '#DDF6F2', fg: '#127A6E' },
-  { key: 'Tiba di Gedung', icon: '🏢', label: 'Tiba di Gedung', pos: .5, bg: '#3D7BF7', fg: '#fff' },
-  { key: 'Siap ke Gudang', icon: '📦', label: 'Siap ke Gudang Balai', pos: .62, bg: '#FFF0D6', fg: '#9A6200' },
-  { key: 'Diangkut ke Gudang', icon: '🛻', label: 'Sedang Diangkut ke Gudang', pos: .8, bg: '#FFE4DC', fg: '#C2441F' },
-  { key: 'Tiba di Gudang', icon: '✅', label: 'Tiba di Gudang (Selesai)', pos: 1, bg: '#2FA36B', fg: '#fff' }
+  { key: 'Tidak Dibawa', img: 'tidak-dibawa', col: '#7584A6', icon: '🏠', label: 'Tidak Dibawa (Gudang)', pos: 0, bg: '#E8ECF4', fg: '#4A5675' },
+  { key: 'Siap ke Gedung', img: 'siap-gedung', col: '#3D7BF7', icon: '🚚', label: 'Siap ke Gedung', pos: .12, bg: '#E7EEFF', fg: '#2F5FCC' },
+  { key: 'Diangkut ke Gedung', img: 'diangkut-gedung', col: '#14A898', icon: '🛣️', label: 'Diangkut ke Gedung', pos: .3, bg: '#DDF6F2', fg: '#127A6E' },
+  { key: 'Tiba di Gedung', img: 'tiba-gedung', col: '#2557D6', icon: '🏢', label: 'Tiba di Gedung', pos: .5, bg: '#3D7BF7', fg: '#fff' },
+  { key: 'Siap ke Gudang', img: 'siap-gudang', col: '#F0A000', icon: '📦', label: 'Siap ke Gudang Balai', pos: .62, bg: '#FFF0D6', fg: '#9A6200' },
+  { key: 'Diangkut ke Gudang', img: 'diangkut-gudang', col: '#EE5A3A', icon: '🛻', label: 'Sedang Diangkut ke Gudang', pos: .8, bg: '#FFE4DC', fg: '#C2441F' },
+  { key: 'Tiba di Gudang', img: 'tiba-gudang', col: '#22A06B', icon: '✅', label: 'Tiba di Gudang (Selesai)', pos: 1, bg: '#2FA36B', fg: '#fff' }
 ];
 const stepOf = k => STEPS.find(s => s.key === k) || STEPS[0];
+const ST_EXT = 'webp';
+const stImg = (st, cls = 'sti') => `<img class="${cls}" src="assets/status/${st.img}.${ST_EXT}" alt="">`;
+/* jalur warna-warni: tiap tahap punya warnanya sendiri */
+const stGrad = () => 'linear-gradient(90deg,' + STEPS.map((s, i) => `${s.col} ${Math.round(i / (STEPS.length - 1) * 100)}%`).join(',') + ')';
 const GOING_HOME = ['Siap ke Gudang', 'Diangkut ke Gudang', 'Tiba di Gudang'];
 const ICONS = [[/mic|wireless|clip|headset|ht\b|walkie/i, 'mic'], [/kabel|cable|xlr|hdmi|roll|extension|terminal|colokan/i, 'cable'], [/camera|kamera|tripod|handycam/i, 'camera'], [/mixer|audio|speaker|amp|di box|stagebox|monitor/i, 'mixer'], [/laptop|tv|layar|proyektor|projector/i, 'checklist']];
 const iconFor = n => { for (const [r, i] of ICONS) if (r.test(n)) return i; return 'case'; };
@@ -838,8 +894,8 @@ function renderHome() {
       <span class="tag" ${d ? 'style="background:color-mix(in srgb,var(--p) 13%,transparent);color:var(--p)"' : ''}>${d ? d + ' dipakai' : its.length ? 'lengkap' : 'kosong'}</span>
       <h4>${esc(b.name)}</h4><div class="n">${its.length} alat${r ? ` · <b style="color:var(--bad)">${r} rusak/hilang</b>` : ''}</div>
       <div class="bar">${[[k, 'var(--p2)'], [s, 'var(--ok)'], [d, 'var(--p)'], [r, 'var(--bad)']].map(([v, col]) => `<i style="width:${v / t * 100}%;background:${col}"></i>`).join('')}</div>
-      <div class="trk2" title="Posisi kotak: ${esc(st.label)}"><div class="rail2"><i style="width:${pos}%"></i><b></b><img src="assets/icons/truck.webp" style="left:clamp(14px,${pos}%,calc(100% - 14px))" alt=""></div><div class="trl"><span>Gudang</span><span>Gedung</span><span>Gudang</span></div></div>
-      <div class="st-line"><span>${st.icon}</span>${esc(st.key)}<span class="mute" style="font-weight:600;margin-left:auto;font-size:11px">${esc(b.updatedStr && b.updatedStr !== '-' ? b.updatedStr : '')}</span></div>
+      <div class="trk2" title="Posisi kotak: ${esc(st.label)}"><div class="rail2"><i style="width:${pos}%;background:${stGrad()};background-size:${pos ? 10000 / pos : 100}% 100%"></i><b></b><img src="assets/icons/truck.webp" style="left:clamp(14px,${pos}%,calc(100% - 14px))" alt=""></div><div class="trl"><span>Gudang</span><span>Gedung</span><span>Gudang</span></div></div>
+      <div class="st-line">${stImg(st)}<span style="color:${st.col}">${esc(st.key)}</span><span class="mute" style="font-weight:600;margin-left:auto;font-size:11px">${esc(b.updatedStr && b.updatedStr !== '-' ? b.updatedStr : '')}</span></div>
     </button>`;
   }).join('') || '<div class="empty-box">Belum ada kotak.</div>';
 }
@@ -876,7 +932,7 @@ function renderCari() {
 function renderKotak() {
   const boxes = boxList();
   if (!S.curBox || !S.boxes[S.curBox] || S.boxes[S.curBox].deleted) S.curBox = boxes[0] ? boxes[0].id : null;
-  $('#klist').innerHTML = boxes.map(b => `<button class="kl ${b.id === S.curBox ? 'on' : ''}" data-act="pickBox" data-id="${b.id}">${stepOf(b.status).icon}<span>${esc(b.name)}</span><small>${itemsOf(b.id).length}</small></button>`).join('');
+  $('#klist').innerHTML = boxes.map(b => `<button class="kl ${b.id === S.curBox ? 'on' : ''}" data-act="pickBox" data-id="${b.id}">${stImg(stepOf(b.status))}<span>${esc(b.name)}</span><small>${itemsOf(b.id).length}</small></button>`).join('');
   $('#ksel').innerHTML = boxes.map(b => `<option value="${b.id}">${stepOf(b.status).icon} ${esc(b.name)} (${esc(stepOf(b.status).key)})</option>`).join('');
   if (S.curBox) $('#ksel').value = S.curBox;
   const el = $('#kdetail');
@@ -886,11 +942,11 @@ function renderKotak() {
   const hist = String(b.history || '').split(' ➔ ').filter(Boolean);
   el.innerHTML = `<div class="card khead">
       <div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h3>${esc(b.name)}</h3><div class="meta">${its.length} alat · diubah oleh ${esc(b.updater || '-')} · ${esc(b.updatedStr || '-')}</div></div>
-      <img src="assets/icons/truck.webp" alt="" style="width:64px;flex:none"></div>
-      <span class="tstat" style="background:${st.bg};color:${st.fg}">${st.icon} ${esc(st.label)}</span>
-      <div class="steps">${STEPS.map((s, i) => `<i class="${i <= idx ? 'on' : ''}" title="${esc(s.label)}"></i>`).join('')}</div>
+      ${stImg(st, 'sti xl')}</div>
+      <span class="tstat" style="background:color-mix(in srgb,${st.col} 14%,#fff);color:${st.col}">${stImg(st)} ${esc(st.label)}</span>
+      <div class="steps">${STEPS.map((s, i) => `<i class="${i <= idx ? 'on' : ''}" style="--c:${s.col}" title="${esc(s.label)}"></i>`).join('')}</div>
       <div class="kbtns">
-        ${next ? `<button class="btn" data-act="transport" data-id="${b.id}" data-next="${esc(next.key)}">👉 Lanjut: ${next.icon} ${esc(next.key)}</button>` : ''}
+        ${next ? `<button class="btn" data-act="transport" data-id="${b.id}" data-next="${esc(next.key)}">Lanjut: ${stImg(next)} ${esc(next.key)}</button>` : ''}
         <button class="btn ghost sm" data-act="transport" data-id="${b.id}">Pilih status…</button>
         <button class="btn soft sm" data-act="add" data-box="${b.id}">＋ Alat ke kotak ini</button>
         <button class="btn ghost sm" data-act="renameBox" data-id="${b.id}">✏️ Ganti nama</button>
@@ -966,7 +1022,7 @@ function renderRingkas() {
   const bx = boxList();
   $('#rBoxCount').textContent = bx.length;
   $('#rBox').innerHTML = bx.map(b => { const st = stepOf(b.status), its = itemsOf(b.id), d = its.filter(x => x.status === 'dipakai di gedung' && x.kondisi === 'Baik').length;
-    return `<button class="it" data-act="transport" data-id="${b.id}"><span class="tx"><div class="nm">${esc(b.name)}</div><div class="sub">${its.length} alat<i>•</i>${d ? `<b style="color:var(--bad)">${d} dipakai</b>` : '<b style="color:var(--ok)">Lengkap</b>'}</div><div class="badges"><span class="bd" style="background:${st.bg};color:${st.fg}">${st.icon} ${esc(st.key)}</span></div></span></button>`; }).join('');
+    return `<button class="it" data-act="transport" data-id="${b.id}"><span class="tx"><div class="nm">${esc(b.name)}</div><div class="sub">${its.length} alat<i>•</i>${d ? `<b style="color:var(--bad)">${d} dipakai</b>` : '<b style="color:var(--ok)">Lengkap</b>'}</div><div class="badges"><span class="bd sbd" style="background:color-mix(in srgb,${st.col} 14%,#fff);color:${st.col}">${stImg(st)}${esc(st.key)}</span></div></span></button>`; }).join('');
 }
 
 function renderSidePic() {
@@ -1086,7 +1142,13 @@ function zoom(src) {
 const fld = (label, inner, req) => `<label class="fld"><span>${esc(label)}${req ? ' <em>*</em>' : ''}</span>${inner}</label>`;
 const inp = (id, val = '', ph = '', extra = '') => `<input class="inp" id="${id}" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="off" ${extra}>`;
 const boxOptions = (sel, withNew) => boxList().map(b => `<option value="${b.id}" ${b.id === sel ? 'selected' : ''}>📦 ${esc(b.name)}</option>`).join('') + (withNew ? '<option value="__NEW__">➕ Buat kotak baru…</option>' : '');
-const needName = v => { if (!v) { alertBox('Nama Saudara wajib diisi.'); return false; } return true; };
+const needName = v => {
+  if (!v) { alertBox('Nama Saudara wajib diisi.'); return false; }
+  /* nama terakhir yang dipakai diingat di HP ini, supaya formulir berikutnya terisi otomatis */
+  if (v !== S.me) { S.me = v; lsSet('av2_nama_online', v); greet(); API.updatePresence(); }
+  return true;
+};
+const meHint = () => S.me ? '<small class="mehint">Terisi otomatis dari perangkat ini. Bukan Saudara? Ganti saja namanya.</small>' : '';
 
 /* ============================ FOTO ============================ */
 const photoCache = {};
@@ -1152,6 +1214,8 @@ document.addEventListener('change', e => {
   const s = e.target.closest && e.target.closest('select[data-person]'); if (!s) return;
   const o = document.getElementById(s.id + 'Lain'); o.hidden = s.value !== '__LAIN__'; if (!o.hidden) o.focus();
 });
+/* alat yang masih tercatat atas nama ini (peminjam untuk Personel AV, petugas untuk Petugas inventaris) */
+const linkedTo = (role, n) => allItems().filter(x => (role === 'av' ? x.peminjam : x.petugas) === n);
 function openPersonel() {
   const list = { av: personList('av'), petugas: personList('petugas') };
   const hist = { av: cleanNames(allItems().map(x => x.peminjam)), petugas: cleanNames(allItems().map(x => x.petugas)) };
@@ -1159,23 +1223,28 @@ function openPersonel() {
     <div class="row" style="margin-top:10px"><input class="inp" data-new placeholder="Tambah nama…" autocomplete="off" aria-label="Tambah ${ROLE[r]}"><button class="btn sm" data-add>Tambah</button></div><div data-hist></div></div>`;
   const m = modal({
     title: '👥 Daftar nama',
-    body: `<p class="note" style="margin-top:0">Nama di sini muncul sebagai pilihan saat meminjam alat. <b>Personel AV</b> = yang meminjam, <b>Petugas inventaris</b> = yang menyerahkan dan menagih.</p>${sect('av')}${sect('petugas')}${fld('Nama Saudara (yang mengubah)', inp('nBy', S.me, 'Wajib diisi', 'list="dlNama"'), 1)}`,
+    body: `<p class="note" style="margin-top:0">Nama di sini muncul sebagai pilihan saat meminjam alat. <b>Personel AV</b> = yang meminjam, <b>Petugas inventaris</b> = yang menyerahkan dan menagih. Tekan ✕ untuk menghapus nama; nama yang masih tercatat di alat (🔒) baru bisa dihapus setelah kotaknya tiba di gudang.</p>${sect('av')}${sect('petugas')}${fld('Nama Saudara (yang mengubah)', inp('nBy', S.me, 'Wajib diisi', 'list="dlNama"') + meHint(), 1)}`,
     foot: '<button class="btn ghost" data-close>Batal</button><button class="btn" data-ok>Simpan daftar</button>'
   });
   const draw = r => {
     const g = m.q(`[data-r="${r}"]`);
     g.querySelector('[data-n]').textContent = list[r].length + ' nama';
-    g.querySelector('[data-names]').innerHTML = list[r].map(n => `<span class="pchip">${esc(n)}<button type="button" data-rm="${esc(n)}" aria-label="Hapus ${esc(n)}">✕</button></span>`).join('') || '<span class="note" style="margin:0">Belum ada nama.</span>';
+    g.querySelector('[data-names]').innerHTML = list[r].map(n => { const k = linkedTo(r, n).length; return `<span class="pchip ${k ? 'lock' : ''}">${esc(n)}${k ? `<small title="Ada ${k} alat atas nama ini">${k} alat</small>` : ''}<button type="button" data-rm="${esc(n)}" aria-label="${k ? 'Belum bisa dihapus: ' + k + ' alat atas nama ' + esc(n) : 'Hapus ' + esc(n)}">${k ? '🔒' : '✕'}</button></span>`; }).join('') || '<span class="note" style="margin:0">Belum ada nama.</span>';
     const rest = hist[r].filter(n => !list[r].includes(n));
-    g.querySelector('[data-hist]').innerHTML = rest.length ? `<p class="note">Pernah tercatat (ketuk untuk menambahkan):</p><div class="pnames">${rest.map(n => `<button type="button" class="pchip add" data-pick="${esc(n)}">＋ ${esc(n)}</button>`).join('')}</div>` : '';
+    g.querySelector('[data-hist]').innerHTML = rest.length ? `<div class="row" style="margin-top:12px;align-items:center;gap:10px;flex-wrap:wrap"><p class="note" style="margin:0;flex:1;min-width:180px">Pernah tercatat di alat (ketuk untuk menambahkan):</p>${rest.length > 1 ? `<button type="button" class="btn sm soft" data-all>＋ Tambahkan semua (${rest.length})</button>` : ''}</div><div class="pnames" style="margin-top:8px">${rest.map(n => `<button type="button" class="pchip add" data-pick="${esc(n)}">＋ ${esc(n)}</button>`).join('')}</div>` : '';
   };
   const add = (r, n) => { n = n.trim().slice(0, 60); if (n && !list[r].some(x => x.toLowerCase() === n.toLowerCase())) list[r] = cleanNames([...list[r], n]); draw(r); };
   const addTyped = r => { const i = m.q(`[data-r="${r}"] [data-new]`); add(r, i.value); i.value = ''; };
   m.el.addEventListener('click', e => {
     const g = e.target.closest('.pgrp'); if (!g) return; const r = g.dataset.r;
     const rm = e.target.closest('[data-rm]'), pk = e.target.closest('[data-pick]');
-    if (rm) { list[r] = list[r].filter(x => x !== rm.dataset.rm); draw(r); }
+    if (rm) {
+      const n = rm.dataset.rm, its = linkedTo(r, n);
+      if (its.length) return alertBox(`Nama "${n}" belum bisa dihapus. Masih ada ${its.length} alat yang tercatat atas nama ini:\n\n${its.slice(0, 8).map(x => '• ' + x.nama + ' (' + boxName(x.boxId) + ')').join('\n')}${its.length > 8 ? '\n…' : ''}\n\nNama di alat baru kosong setelah kotaknya ditandai "Tiba di Gudang". Bisa juga diganti lewat Edit alat.`, '⚠️ Nama masih dipakai');
+      list[r] = list[r].filter(x => x !== n); draw(r);
+    }
     else if (pk) add(r, pk.dataset.pick);
+    else if (e.target.closest('[data-all]')) { list[r] = cleanNames([...list[r], ...hist[r]]); draw(r); }
     else if (e.target.closest('[data-add]')) addTyped(r);
   });
   m.el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-new]')) { e.preventDefault(); addTyped(e.target.closest('.pgrp').dataset.r); } });
@@ -1200,7 +1269,7 @@ function showDetail(id) {
   const m = modal({
     title: esc(it.nama),
     body: `<div class="photo" id="dPhoto"></div>
-      <div class="badges" style="margin-top:12px"><span class="bd k">📦 ${esc(b.name || '')}</span><span class="bd" style="background:${st.bg};color:${st.fg}">${st.icon} ${esc(st.key)}</span>${it.kondisi !== 'Baik' ? `<span class="bd r">${esc(it.kondisi)}</span>` : ''}</div>
+      <div class="badges" style="margin-top:12px"><span class="bd k">📦 ${esc(b.name || '')}</span><span class="bd sbd" style="background:color-mix(in srgb,${st.col} 14%,#fff);color:${st.col}">${stImg(st)}${esc(st.key)}</span>${it.kondisi !== 'Baik' ? `<span class="bd r">${esc(it.kondisi)}</span>` : ''}</div>
       <div class="banner-st" style="background:${ban[1]};color:${ban[2]}">${esc(ban[0])}</div>
       ${it.originBoxId ? `<div class="titip">🔄 <div style="flex:1">Barang titipan dari <b>${esc(boxName(it.originBoxId) || '(kotak sudah dihapus)')}</b></div><button class="btn xs warn" data-act="returnTitip" data-id="${id}">Kembalikan ke asal</button></div>` : ''}
       <div class="dgrid">
@@ -1236,7 +1305,7 @@ function openAdd(boxId) {
       `<div class="fld2">${fld('Nomor seri (bila ada)', inp('aSerial', '', 'Opsional'))}${fld('Status', `<select class="sel" id="aSt"><option value="di kotak">📦 di kotak</option><option value="Selesai masuk kotak">✅ Selesai masuk kotak</option><option value="dipakai di gedung">⚡ dipakai di gedung</option></select>`)}</div>` +
       `<div id="aPinjamWrap" hidden class="fld2">${personField('aPem', 'av', '', 1)}${personField('aPic', 'petugas', '', 1)}</div>` +
       fld('Catatan', inp('aCat', '', 'Opsional')) +
-      fld('Nama Saudara (penginput)', inp('aBy', '', 'Wajib diisi', 'list="dlNama"'), 1) +
+      fld('Nama Saudara (penginput)', inp('aBy', S.me, 'Wajib diisi', 'list="dlNama"') + meHint(), 1) +
       `<div class="fld"><span>Foto (opsional)</span><div class="photo-row">${photoButtons('a', false)}</div><img id="aPrev" class="prev" hidden alt=""></div>`,
     foot: '<button class="btn ghost" data-close>Batal</button><button class="btn" data-ok>Simpan alat</button>',
     onMount: m => {
@@ -1309,7 +1378,7 @@ function openEdit(id) {
       `<div class="fld2">${personField('ePem', 'av', it.peminjam)}${personField('ePic', 'petugas', it.petugas)}</div>` +
       fld('Dipakai di mana', inp('eLok', it.lokasi, 'Opsional')) +
       `<label class="fld"><span>Catatan <button type="button" class="bd r" data-tag="RUSAK" style="margin-left:6px">⚠️ Rusak</button> <button type="button" class="bd r" data-tag="HILANG">❌ Hilang</button></span>${inp('eCat', it.catatan, 'Catatan…')}</label>` +
-      fld('Nama Saudara (yang mengubah)', inp('eBy', '', 'Wajib diisi', 'list="dlNama"'), 1) +
+      fld('Nama Saudara (yang mengubah)', inp('eBy', S.me, 'Wajib diisi', 'list="dlNama"') + meHint(), 1) +
       `<div class="fld"><span>Foto</span><div class="photo-row">${hasPhoto ? '<span class="note" id="eFotoNote" style="margin:0">Foto saat ini tersimpan.</span><button type="button" class="btn xs ghost" id="eDelFoto">Hapus foto</button>' : ''}${photoButtons('e', hasPhoto)}</div><img id="ePrev" class="prev" hidden alt=""></div>`,
     foot: '<button class="btn ghost" data-del style="color:var(--bad);flex:0 0 auto">🗑️ Hapus</button><button class="btn ghost" data-close>Batal</button><button class="btn" data-ok>Simpan</button>',
     onMount: m => {
@@ -1359,7 +1428,7 @@ function openMove(id, titip) {
     body: `<div class="note" style="margin-top:0"><b style="color:var(--ink);font-size:15px">${esc(it.nama)}${it.serial ? ' · No. Seri ' + esc(it.serial) : ''}</b><br>Sekarang di: ${esc(boxName(it.boxId))}</div>` +
       fld('Kotak tujuan', `<select class="sel" id="mTo">${others.map(b => `<option value="${b.id}">📦 ${esc(b.name)}</option>`).join('')}</select>`) +
       `<label class="chk"><input type="checkbox" id="mTit" ${titip ? 'checked' : ''}><span>Catat sebagai <b>titipan</b> (tetap milik <b>${esc(boxName(it.originBoxId) || boxName(it.boxId))}</b>, bisa dipulangkan). Tanpa centang = pindah permanen.</span></label>` +
-      fld('Nama Saudara', inp('mBy', '', 'Wajib diisi', 'list="dlNama"'), 1),
+      fld('Nama Saudara', inp('mBy', S.me, 'Wajib diisi', 'list="dlNama"') + meHint(), 1),
     foot: `<button class="btn ghost" data-close>Batal</button><button class="btn" data-ok>${titip ? 'Titipkan' : 'Pindahkan'}</button>`
   });
   m.q('[data-ok]').onclick = async () => {
@@ -1390,8 +1459,8 @@ function openTransport(boxId, nextKey) {
   const m = modal({
     title: '🚚 Status angkut',
     body: `<div class="note" style="margin-top:0">Kotak: <b style="color:var(--ink)">${esc(b.name)}</b></div>` +
-      `<div class="optl">${STEPS.map(s => `<button type="button" class="opt ${s.key === b.status ? 'cur' : ''} ${s.key === pick ? 'on' : ''}" data-k="${esc(s.key)}"><span>${s.icon}</span>${esc(s.label)}<small>${s.key === b.status ? 'Sekarang' : 'Pilih'}</small></button>`).join('')}</div>` +
-      fld('Nama Saudara', inp('tBy', '', 'Wajib diisi', 'list="dlNama"'), 1),
+      `<div class="optl">${STEPS.map(s => `<button type="button" class="opt ${s.key === b.status ? 'cur' : ''} ${s.key === pick ? 'on' : ''}" data-k="${esc(s.key)}" style="--c:${s.col}">${stImg(s, 'sti lg')}${esc(s.label)}<small>${s.key === b.status ? 'Sekarang' : 'Pilih'}</small></button>`).join('')}</div>` +
+      fld('Nama Saudara', inp('tBy', S.me, 'Wajib diisi', 'list="dlNama"') + meHint(), 1),
     foot: '<button class="btn ghost" data-close>Batal</button><button class="btn" data-ok>Simpan status</button>',
     onMount: m => m.el.querySelectorAll('.opt').forEach(o => o.onclick = () => { pick = o.dataset.k; m.el.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === o)); })
   });
@@ -1418,7 +1487,7 @@ async function addBox() {
   const name = await promptBox('Nama kotak baru:', '', '📦 Kotak baru', 'Buat kotak', false);
   if (!name) return;
   if (boxList().some(b => b.name.trim().toLowerCase() === name.toLowerCase())) return alertBox('Nama kotak sudah ada.');
-  const by = await promptBox('Nama Saudara yang membuat kotak:', '', '📦 Kotak baru', 'Simpan');
+  const by = await promptBox('Nama Saudara yang membuat kotak:', S.me, '📦 Kotak baru', 'Simpan');
   if (!by) return;
   const id = newId();
   if (await commit([{ op: 'set', col: 'boxes', id, data: { name, order: Date.now(), status: 'Tidak Dibawa', updater: '', updatedStr: '', history: '', sheetId: 0, deleted: false } }], { who: by, verb: 'membuat kotak', obj: name, extra: '' })) {
@@ -1430,7 +1499,7 @@ async function renameBox(id) {
   const nn = await promptBox(`Ketik nama baru untuk kotak "${b.name}":`, b.name, '✏️ Ganti nama kotak', 'Lanjut', false);
   if (!nn || nn === b.name) return;
   if (boxList().some(x => x.id !== id && x.name.trim().toLowerCase() === nn.toLowerCase())) return alertBox('Nama sudah dipakai kotak lain.');
-  const by = await promptBox('Nama Saudara yang mengganti nama:', '', '✏️ Ganti nama kotak', 'Simpan');
+  const by = await promptBox('Nama Saudara yang mengganti nama:', S.me, '✏️ Ganti nama kotak', 'Simpan');
   if (!by) return;
   if (await commit([{ op: 'update', col: 'boxes', id, data: { name: nn } }], { who: by, verb: 'mengganti nama kotak', obj: b.name, extra: 'menjadi ' + nn })) hore('Nama kotak diubah!');
 }
@@ -1443,7 +1512,7 @@ async function delBox(id) {
   const dip = its.filter(x => x.status === 'dipakai di gedung');
   if (dip.length) return alertBox('Kotak belum bisa dihapus. Masih ada alat berstatus "dipakai di gedung":\n\n' + dip.map(u => '• ' + u.nama + ' (' + (u.peminjam || '-') + ')').join('\n') + '\n\nKembalikan atau pindahkan alat tersebut dulu.', '⚠️ Kotak belum bisa dihapus');
   if (boxList().length <= 1) return alertBox('Ini satu-satunya kotak yang tersisa, tidak bisa dihapus.');
-  const by = await promptBox('Nama Saudara yang menghapus:', '', '🗑️ Hapus kotak', 'Hapus kotak');
+  const by = await promptBox('Nama Saudara yang menghapus:', S.me, '🗑️ Hapus kotak', 'Hapus kotak');
   if (!by) return;
   const ops = [{ op: 'update', col: 'boxes', id, data: { deleted: true } }];
   its.forEach(x => { ops.push({ op: 'update', col: 'items', id: x.id, data: { deleted: true } }); if (x.photoV) ops.push({ op: 'delete', col: 'photos', id: x.id }); });
@@ -1476,7 +1545,7 @@ const ACT = {
   resetDemo: async () => { if (await confirmBox('Kembalikan semua data contoh seperti semula?')) API.reset(); },
   help: () => openHelp(), statusInfo: () => openStatusInfo(), heroPause: (d, el) => { const v = $('#hero video'); if (!v) return; if (v.paused) { v.play(); el.textContent = '❚❚'; el.setAttribute('aria-label', 'Jeda animasi'); } else { v.pause(); el.textContent = '▶'; el.setAttribute('aria-label', 'Putar animasi'); } },
   personel: () => openPersonel(),
-  setMe: async () => { const n = await promptBox('Nama Saudara (tampil ke rekan sebagai sedang online). Formulir tetap meminta nama setiap kali.', S.me, '👋 Nama Saudara', 'Simpan'); if (n === null) return; S.me = n; lsSet('av2_nama_online', n); greet(); API.updatePresence(); }
+  setMe: async () => { const n = await promptBox('Nama Saudara (tampil ke rekan sebagai sedang online). Nama ini juga otomatis terisi di setiap formulir dan tetap bisa diganti.', S.me, '👋 Nama Saudara', 'Simpan'); if (n === null) return; S.me = n; lsSet('av2_nama_online', n); greet(); API.updatePresence(); }
 };
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }

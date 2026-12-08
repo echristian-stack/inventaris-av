@@ -1,8 +1,9 @@
 // Cache aplikasi agar tetap bisa dibuka tanpa sinyal. Data alat disimpan oleh Firestore sendiri.
-const CACHE = 'av2-shell-v2';
+const CACHE = 'av2-shell-v3';
 const SHELL = ['./', 'index.html', 'assets/hero-3d.webp', 'assets/poster-3.webp',
   ...['home', 'cari', 'add', 'kotak', 'tagih', 'ringkas'].map(n => `assets/nav/clay/${n}.webp`),
-  ...['case', 'camera', 'mic', 'mixer', 'cable', 'checklist', 'truck', 'damage', 'borrow'].map(n => `assets/icons/${n}.webp`)];
+  ...['case', 'camera', 'mic', 'mixer', 'cable', 'checklist', 'truck', 'damage', 'borrow'].map(n => `assets/icons/${n}.webp`),
+  ...['tidak-dibawa', 'siap-gedung', 'diangkut-gedung', 'tiba-gedung', 'siap-gudang', 'diangkut-gudang', 'tiba-gudang'].map(n => `assets/status/${n}.webp`)];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
